@@ -1,0 +1,30 @@
+{
+  "domain": "stocktonbrainboosters.org",
+  "charityName": "Stockton Brain Boosters",
+  "websiteSituation": "",
+  "currentWebsiteUrl": "",
+  "domainRegistrar": "",
+  "requesterGitHubUsername": "brant-collins",
+  "technicalPocGitHubUsername": "brant-collins",
+  "cloudflareZoneControlled": false,
+  "footer": {
+    "email": "stocktonbrainboosters@gmail.com",
+    "phone": "417-809-8473",
+    "address": "Stockton, Missouri",
+    "ein": "43-2809426",
+    "irsStatus": "Not yet / pending (pre-501(c)(3))",
+    "guideStarProfileUrl": "",
+    "guideStarDirectProfileUrl": "",
+    "socialLinks": [
+      "facebook: https://www.facebook.com/StocktonBrainBoosters/",
+      "linkedin: https://www.linkedin.com/company/stockton-brain-boosters/"
+    ],
+    "mission": "Stockton Brain Boosters' mission is to support social enrichment programs at Stockton Schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.",
+    "donationUrl": "",
+    "volunteerUrl": ""
+  },
+  "leadership": [],
+  "generatedUtc": "2026-12-09T01:12:33.7407862Z",
+  "pendingFields": ["donationUrl", "volunteerUrl", "guidestar", "team"],
+  "pendingRendered": true
+}
