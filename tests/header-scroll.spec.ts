@@ -34,7 +34,7 @@ test.describe('Header scroll behaviour', () => {
     const mission = nav.getByRole('link', { name: 'Mission', exact: true })
     const volunteer = nav.getByRole('link', { name: 'Volunteer', exact: true })
 
-    await expect(home).toHaveClass(/text-blue-600/)
+    await expect(home).toHaveClass(/text-primary/)
 
     const scrollToSection = (id: string) =>
       page.evaluate((sectionId) => {
@@ -46,23 +46,23 @@ test.describe('Header scroll behaviour', () => {
 
     await expect(async () => {
       await scrollToSection('mission')
-      await expect(mission).toHaveClass(/text-blue-600/, { timeout: 1000 })
+      await expect(mission).toHaveClass(/text-primary/, { timeout: 1000 })
     }).toPass({ timeout: 15_000 })
-    await expect(home).not.toHaveClass(/text-blue-600/)
+    await expect(home).not.toHaveClass(/text-primary/)
 
     // Screen readers are told too, not only shown a colour.
     await expect(mission).toHaveAttribute('aria-current', 'true')
     await expect(home).not.toHaveAttribute('aria-current')
 
     await scrollToSection('volunteer')
-    await expect(volunteer).toHaveClass(/text-blue-600/)
-    await expect(mission).not.toHaveClass(/text-blue-600/)
+    await expect(volunteer).toHaveClass(/text-primary/)
+    await expect(mission).not.toHaveClass(/text-primary/)
     await expect(volunteer).toHaveAttribute('aria-current', 'true')
     await expect(mission).not.toHaveAttribute('aria-current')
 
     await page.evaluate(() => window.scrollTo(0, 0))
-    await expect(home).toHaveClass(/text-blue-600/)
-    await expect(volunteer).not.toHaveClass(/text-blue-600/)
+    await expect(home).toHaveClass(/text-primary/)
+    await expect(volunteer).not.toHaveClass(/text-primary/)
   })
 
   test('keeps highlighting after moving from another page to the home page', async ({ page }) => {
@@ -72,7 +72,7 @@ test.describe('Header scroll behaviour', () => {
     await nav.getByRole('link', { name: 'Mission', exact: true }).click()
     await expect(page).toHaveURL(/\/#mission$/)
     await expect(nav.getByRole('link', { name: 'Mission', exact: true })).toHaveClass(
-      /text-blue-600/
+      /text-primary/
     )
 
     await page.evaluate(() => {
@@ -81,7 +81,7 @@ test.describe('Header scroll behaviour', () => {
       window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80)
     })
     await expect(nav.getByRole('link', { name: 'Volunteer', exact: true })).toHaveClass(
-      /text-blue-600/
+      /text-primary/
     )
   })
 
@@ -90,6 +90,6 @@ test.describe('Header scroll behaviour', () => {
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })
     await expect(nav.getByRole('link', { name: 'Home', exact: true })).toBeVisible()
     await expect(nav.locator('[aria-current]')).toHaveCount(0)
-    await expect(nav.locator('a.text-blue-600')).toHaveCount(0)
+    await expect(nav.locator('a.text-primary')).toHaveCount(0)
   })
 })

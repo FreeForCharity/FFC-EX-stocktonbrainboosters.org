@@ -113,7 +113,7 @@ export default function TermsOfService() {
           <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             All donations made to {name} are voluntary and, except as our Donation Policy provides,
             non-refundable. By making a donation, you agree to our{' '}
-            <Link href="/donation-policy" className="text-[#0062CC] underline">
+            <Link href="/donation-policy" className="text-primary underline">
               Donation Policy
             </Link>
             , which is incorporated by reference into these Terms.
@@ -265,7 +265,7 @@ export default function TermsOfService() {
             {name}
           </p>
           <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
-            Email: <ContactEmail email={legal.email} className="text-[#0062CC] underline" />
+            Email: <ContactEmail email={legal.email} className="text-primary underline" />
           </p>
           {/* Only a configured number is shown, matching the footer's phone guard. */}
           {phone && (

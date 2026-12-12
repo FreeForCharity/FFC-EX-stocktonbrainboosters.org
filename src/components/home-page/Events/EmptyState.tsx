@@ -23,7 +23,7 @@ export default function EmptyState() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Follow us on Facebook (opens in new tab)"
-          className="inline-flex items-center justify-center rounded-md bg-[#2B627B] px-5 py-2.5 text-sm font-[500] text-white hover:bg-[#1f4a5d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2B627B] lato-font"
+          className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-[500] text-white hover:bg-primary-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary lato-font"
         >
           Follow us on Facebook
         </a>

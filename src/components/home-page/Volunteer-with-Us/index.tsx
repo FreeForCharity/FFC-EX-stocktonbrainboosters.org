@@ -1,6 +1,4 @@
 import React from 'react'
-import Image from 'next/image'
-import { assetPath } from '@/lib/assetPath'
 import PendingNote from '@/components/ui/PendingNote'
 import { isPending, siteConfig, volunteerHref } from '@/lib/site.config'
 
@@ -8,7 +6,7 @@ const index = () => {
   const href = volunteerHref()
   const hasLink = /^https:/i.test(href) || siteConfig.contactEmail.trim() !== ''
   return (
-    <div id="volunteer" className="bg-[#2A6682] py-[40px]">
+    <div id="volunteer" className="bg-primary py-[40px]">
       <div className="w-[90%] mx-auto lg:px-[20px]">
         <h2 className="mt-[2px] mb-[42px] pb-[10px] text-[1.875rem] md:text-[3rem] font-[400] leading-[2.875rem] text-center text-white faustina-font">
           Volunteer with Us
@@ -26,7 +24,7 @@ const index = () => {
             {...(/^https:/i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             className="w-[216px] h-[62px] top-[261px] left-[611px] rounded-[27px] 
              flex items-center justify-center px-[32px] py-[18px] gap-[10px] 
-             text-[#113563] mx-auto mt-[30px] bg-white text-[1.25rem] font-[400] font-sans text-center lato-font"
+             text-primary mx-auto mt-[30px] bg-white text-[1.25rem] font-[400] font-sans text-center lato-font"
           >
             Volunteer
           </a>
@@ -36,15 +34,6 @@ const index = () => {
         {isPending('volunteerUrl') && (
           <PendingNote className="mt-[16px] text-center text-[1.125rem] text-white lato-font" />
         )}
-
-        <Image
-          src={assetPath('/Images/Volunteer-with-Us.webp')}
-          alt="Volunteer-with-Us"
-          width={1083}
-          height={607}
-          className="mx-auto mt-[40px]"
-          loading="lazy"
-        ></Image>
       </div>
     </div>
   )

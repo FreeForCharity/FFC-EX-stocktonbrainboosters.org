@@ -293,12 +293,12 @@ const TestimonialSlider: React.FC = () => {
                     {t.location &&
                       (t.locationUrl ? (
                         <a href={t.locationUrl}>
-                          <p className="text-[0.875rem] font-medium text-[#227AB5] aria-font">
+                          <p className="text-[0.875rem] font-medium text-primary aria-font">
                             {t.location}
                           </p>
                         </a>
                       ) : (
-                        <p className="text-[0.875rem] font-medium text-[#227AB5] aria-font">
+                        <p className="text-[0.875rem] font-medium text-primary aria-font">
                           {t.location}
                         </p>
                       ))}

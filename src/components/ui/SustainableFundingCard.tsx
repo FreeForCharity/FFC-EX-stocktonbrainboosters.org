@@ -13,7 +13,7 @@ export const SustainableFundingCard: React.FC<SustainableFundingCardProps> = ({
   text,
 }) => {
   return (
-    <div className="py-[30px] px-[16px] xl:w-[570px] rounded-[16px] overflow-hidden border-[3px] border-[#2A6682] h-full">
+    <div className="py-[30px] px-[16px] xl:w-[570px] rounded-[16px] overflow-hidden border-[3px] border-primary h-full">
       {/* Image/Icon Section */}
       <div className="flex justify-center">
         <div className="relative w-[60px] h-[60px]">
