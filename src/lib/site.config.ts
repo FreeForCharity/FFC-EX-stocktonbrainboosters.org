@@ -253,16 +253,17 @@ export type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: 'Stockton Brain Boosters',
-  tagline: 'Nonprofit Organization',
+  tagline:
+    'Helping Stockton students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
   mission:
     "Stockton Brain Boosters' mission is to support social enrichment programs at Stockton Schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.",
   // Empty = a charity's Donate / Volunteer sections email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    "Stockton Brain Boosters' mission is to support social enrichment programs at Stockton Schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.",
+    "Stockton Brain Boosters accomplishes its mission through fundraising, donations, sponsorships, educational activities, and student enrichment initiatives. If you know of an student enrichment program in Stockton, Missouri that needs support, are looking to start a new one, or want to be involved in this organization's mission, please reach out to the Stockton Brain Boosters board at: [removed]",
   shortDescription:
-    "Stockton Brain Boosters' mission is to support social enrichment programs at Stockton Schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.",
+    'Stockton Brain Boosters supports student enrichment programs in Stockton, MO through fundraising, donations, sponsorships. To get involved or request support, email [removed].',
   // Bare origin only (drift-check enforced). The template deploys to the
   // GitHub Pages default URL; the /FFC-IN-FFC_Single_Page_Template subpath
   // comes from NEXT_PUBLIC_BASE_PATH, which siteUrl() folds in at build time.
@@ -270,8 +271,20 @@ export const siteConfig: SiteConfig = {
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: 'stocktonbrainboosters@gmail.com',
-  keywords: ['nonprofit', 'charity', 'donate', 'volunteer', 'Stockton Brain Boosters'],
-  themeColor: '#ffffff',
+  keywords: [
+    'nonprofit',
+    'Stockton Brain Boosters',
+    'Brain Boosters',
+    'Brain Boosters Stockton',
+    'Brain Boosters Stockton MO',
+    'Brain Boosters Stockton Missouri',
+    'Stockton chess club',
+    'Stockton children’s art',
+    'Stockton comic book club',
+    'Stockton robotics',
+    'Stockton STEM',
+  ],
+  themeColor: '#D20B39',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/StocktonBrainBoosters/' },
@@ -317,7 +330,7 @@ export const siteConfig: SiteConfig = {
 
   // Footer-standard fields still awaiting the charity; each renders a visible
   // 'awaiting information' placeholder until it is filled in.
-  pending: ['donationUrl', 'volunteerUrl', 'guidestar', 'team'],
+  pending: ['donationUrl', 'volunteerUrl', 'guidestar'],
 }
 
 /**
