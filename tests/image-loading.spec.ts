@@ -55,8 +55,9 @@ test.describe('Image Loading', () => {
     const heroImage = page.locator(`img[alt="${testConfig.logo.heroAlt}"]`)
     await expect(heroImage).toBeVisible()
 
-    // Verify at least one image request was made for the hero image
-    expect(imageRequests.length).toBeGreaterThan(0)
+    // Verify at least one image request was made for the hero image. Poll,
+    // because the response can arrive after the image is laid out.
+    await expect.poll(() => imageRequests.length).toBeGreaterThan(0)
 
     // Verify all image requests returned 200 OK
     for (const request of imageRequests) {

@@ -30,6 +30,7 @@ const CharityHeroBackground = () => {
                     src={assetPath('/Images/StocktonBrainBoostersLogoMedium.jpg')}
                     alt={`${siteConfig.name} logo`}
                     fill
+                    priority
                     sizes="(max-width: 853px) 120px, (max-width: 1279px) 15vw, 181px"
                     className="object-cover"
                   />
