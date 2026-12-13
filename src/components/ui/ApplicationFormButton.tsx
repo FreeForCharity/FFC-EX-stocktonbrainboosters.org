@@ -64,9 +64,9 @@ const ApplicationFormButton: React.FC<ApplicationFormButtonProps> = ({
       <button
         onClick={openPopup}
         className={`
-          rounded-[20px] border-[5px] border-[#2A6682] flex items-center justify-center 
+          rounded-[20px] border-[5px] border-primary flex items-center justify-center
           text-black font-[400] text-[1.5625rem] px-[28px] py-[16px] 
-          hover:bg-[#2A6682] hover:text-white transition-all duration-300
+          hover:bg-primary hover:text-white transition-all duration-300
           ${className}
          lato-font`}
       >
@@ -93,7 +93,7 @@ const ApplicationFormButton: React.FC<ApplicationFormButtonProps> = ({
           {/* Close button */}
           <button
             onClick={closePopup}
-            className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-md hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-md hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
             aria-label="Close application form"
             type="button"
           >
@@ -118,7 +118,7 @@ const ApplicationFormButton: React.FC<ApplicationFormButtonProps> = ({
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-white rounded-lg z-20">
               <div className="relative">
                 {/* Animated spinner */}
-                <div className="w-16 h-16 border-4 border-[#2A6682] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
               </div>
               <p className="mt-4 text-lg text-gray-600 font-medium">Loading application form...</p>
               <p className="mt-2 text-sm text-gray-500">This may take a few seconds</p>

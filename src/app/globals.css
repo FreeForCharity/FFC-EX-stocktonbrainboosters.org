@@ -3,7 +3,9 @@
 
 :root {
   /* Brand tokens */
-  --ffc-primary: #2a6682;
+  --ffc-primary: #d20b39;
+  --ffc-primary-hover: #a50a2e;
+  --ffc-primary-on-dark: #ff6b87;
   --ffc-accent: #f58629;
   --ffc-yellow: #f5c045;
   --ffc-black: #000000;
@@ -28,6 +30,8 @@
 @theme inline {
   /* Tailwind design tokens mapped to brand variables */
   --color-primary: var(--ffc-primary);
+  --color-primary-hover: var(--ffc-primary-hover);
+  --color-primary-on-dark: var(--ffc-primary-on-dark);
   --color-accent: var(--ffc-accent);
   --color-yellow: var(--ffc-yellow);
   --color-ink: var(--ffc-black);
@@ -197,7 +201,7 @@ body {
   color: #000000;
   border-radius: 0.375rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  outline: 2px solid #2a6682;
+  outline: 2px solid var(--ffc-primary);
   outline-offset: 2px;
   text-decoration: underline;
 }

@@ -88,7 +88,7 @@ const Footer: React.FC = () => {
               <Link
                 href={guidestarDirectUrl}
                 className="group relative my-4 flex w-full max-w-[230px] items-center justify-between
-                  border-2 border-[#2ea3f2] bg-black px-5 py-2.5 text-[#2ea3f2]
+                  border-2 border-primary-on-dark bg-black px-5 py-2.5 text-primary-on-dark
                   transition-all duration-300 hover:border-transparent aria-font"
               >
                 <span className="text-[1.0625rem] font-medium leading-tight sm:text-[1.125rem] md:text-[1.25rem] transition-transform duration-300 group-hover:-translate-x-1">
@@ -96,7 +96,7 @@ const Footer: React.FC = () => {
                 </span>
 
                 <FiArrowRight
-                  className="h-8 w-8 translate-x-2 opacity-0 text-[#2ea3f2] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                  className="h-8 w-8 translate-x-2 opacity-0 text-primary-on-dark transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
                   strokeWidth={2}
                 />
               </Link>
@@ -364,7 +364,7 @@ const Footer: React.FC = () => {
           {' | Supported by '}
           <Link
             href={siteConfig.supportedBy.url}
-            className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
+            className="underline text-primary-on-dark hover:text-primary-on-dark transition-colors"
           >
             {siteConfig.supportedBy.name}
           </Link>
@@ -373,7 +373,7 @@ const Footer: React.FC = () => {
               {' | A project of '}
               <Link
                 href={siteConfig.parentOrg.url}
-                className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
+                className="underline text-primary-on-dark hover:text-primary-on-dark transition-colors"
               >
                 {siteConfig.parentOrg.name}
               </Link>
