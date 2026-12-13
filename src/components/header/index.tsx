@@ -99,7 +99,11 @@ const Header: React.FC = () => {
           <div className="mx-auto max-w-[1080px]">
             <div className="flex items-center px-2 transition-all duration-300">
               {/* Logo */}
-              <div className="w-[clamp(1.4rem,6vw,4.8rem)] transition-all duration-300">
+              <div
+                className={`transition-all duration-300 ${
+                  isScrolled ? 'w-[clamp(1.75rem,4vw,2.5rem)]' : 'w-[clamp(1.4rem,6vw,4.8rem)]'
+                }`}
+              >
                 <Link href="/" onClick={handleLinkClick} className="block">
                   <Image
                     src={assetPath('/Images/brainsOnlyLogo.jpg')}
@@ -107,7 +111,9 @@ const Header: React.FC = () => {
                     width={256}
                     height={218}
                     priority
-                    className="h-[clamp(1.4rem,6vw,4.8rem)] w-auto max-w-none object-contain transition-all duration-300"
+                    className={`w-auto max-w-none object-contain transition-all duration-300 ${
+                      isScrolled ? 'h-[clamp(1.75rem,4vw,2.5rem)]' : 'h-[clamp(1.4rem,6vw,4.8rem)]'
+                    }`}
                   />
                 </Link>
               </div>
