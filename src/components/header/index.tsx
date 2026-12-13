@@ -99,19 +99,15 @@ const Header: React.FC = () => {
           <div className="mx-auto max-w-[1080px]">
             <div className="flex items-center px-2 transition-all duration-300">
               {/* Logo */}
-              <div
-                className={`transition-all duration-300 ${isScrolled ? 'w-[110px]' : 'w-[150px]'}`}
-              >
+              <div className="w-[clamp(1.4rem,6vw,4.8rem)] transition-all duration-300">
                 <Link href="/" onClick={handleLinkClick} className="block">
                   <Image
-                    src={assetPath('/Images/StocktonBrainBoostersLogoSmall.jpg')}
+                    src={assetPath('/Images/brainsOnlyLogo.jpg')}
                     alt={siteConfig.name}
                     width={256}
                     height={218}
                     priority
-                    className={`w-auto max-w-none object-contain transition-all duration-300 ${
-                      isScrolled ? 'h-10' : 'h-15'
-                    }`}
+                    className="h-[clamp(1.4rem,6vw,4.8rem)] w-auto max-w-none object-contain transition-all duration-300"
                   />
                 </Link>
               </div>
