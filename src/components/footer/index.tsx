@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 import Link from 'next/link'
 import { FiMail, FiPhone, FiMapPin, FiArrowRight, FiLink2 } from 'react-icons/fi'
 import { FaFacebookF, FaLinkedinIn, FaGithub } from 'react-icons/fa'
@@ -12,7 +13,7 @@ import { irsStatusHref, isPending, mailtoHref, publishedPhone, siteConfig } from
 import { eventsSectionVisible } from '@/lib/events/visibility'
 import {
   faqSectionVisible,
-  programsSectionVisible,
+  anyProgramsSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import PendingNote from '@/components/ui/PendingNote'
@@ -36,6 +37,7 @@ const socialIconByLabel: Record<string, IconType> = {
 const Footer: React.FC = () => {
   const phone = publishedPhone()
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
+  const manageHref = manageThisSiteHref()
   const socialLinks = siteConfig.social.filter((s) => s.href.trim())
   const ein = siteConfig.ein.trim()
   const guidestarProfileUrl = siteConfig.guidestar.profileUrl.trim()
@@ -88,7 +90,7 @@ const Footer: React.FC = () => {
               <Link
                 href={guidestarDirectUrl}
                 className="group relative my-4 flex w-full max-w-[230px] items-center justify-between
-                  border-2 border-[#2ea3f2] bg-black px-5 py-2.5 text-[#2ea3f2]
+                  border-2 border-primary-on-dark bg-black px-5 py-2.5 text-primary-on-dark
                   transition-all duration-300 hover:border-transparent aria-font"
               >
                 <span className="text-[1.0625rem] font-medium leading-tight sm:text-[1.125rem] md:text-[1.25rem] transition-transform duration-300 group-hover:-translate-x-1">
@@ -96,7 +98,7 @@ const Footer: React.FC = () => {
                 </span>
 
                 <FiArrowRight
-                  className="h-8 w-8 translate-x-2 opacity-0 text-[#2ea3f2] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                  className="h-8 w-8 translate-x-2 opacity-0 text-primary-on-dark transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
                   strokeWidth={2}
                 />
               </Link>
@@ -140,7 +142,7 @@ const Footer: React.FC = () => {
                 { name: 'Mission', href: '/#mission' },
                 // Programs / Events / FAQ self-hide (section-visibility.ts /
                 // eventsSectionVisible); drop the dead quick-link too.
-                ...(programsSectionVisible() ? [{ name: 'Programs', href: '/#programs' }] : []),
+                ...(anyProgramsSectionVisible() ? [{ name: 'Programs', href: '/#programs' }] : []),
                 ...(showEventsLink ? [{ name: 'Events', href: '/#events' }] : []),
                 // The sections behind these anchors always render; a pending
                 // donation / volunteer URL also shows its placeholder here.
@@ -364,16 +366,31 @@ const Footer: React.FC = () => {
           {' | Supported by '}
           <Link
             href={siteConfig.supportedBy.url}
-            className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
+            className="underline text-primary-on-dark hover:text-primary-on-dark transition-colors"
           >
             {siteConfig.supportedBy.name}
           </Link>
+          {manageHref && (
+            <>
+              {' | '}
+              {/* FFC footer standard: "Manage this site" goes to this site's own
+                  repository README, which explains how the charity's team edits
+                  the site. Keep it when customizing. */}
+              <a
+                href={manageHref}
+                rel="noopener"
+                className="underline text-primary-on-dark hover:text-primary-on-dark transition-colors"
+              >
+                {MANAGE_THIS_SITE_TEXT}
+              </a>
+            </>
+          )}
           {siteConfig.parentOrg && (
             <>
               {' | A project of '}
               <Link
                 href={siteConfig.parentOrg.url}
-                className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
+                className="underline text-primary-on-dark hover:text-primary-on-dark transition-colors"
               >
                 {siteConfig.parentOrg.name}
               </Link>

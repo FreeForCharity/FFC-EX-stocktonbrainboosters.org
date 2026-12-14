@@ -168,7 +168,7 @@ export default function CookiePolicy() {
                 href="https://privacy.microsoft.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="text-primary underline"
               >
                 https://privacy.microsoft.com/
               </a>
@@ -179,7 +179,7 @@ export default function CookiePolicy() {
                 href="https://legal.hubspot.com/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="text-primary underline"
               >
                 https://legal.hubspot.com/privacy-policy
               </a>
@@ -222,7 +222,7 @@ export default function CookiePolicy() {
                 href="https://support.zeffy.com/legal-data-privacy-security"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="text-primary underline"
               >
                 https://support.zeffy.com/legal-data-privacy-security
               </a>
@@ -238,7 +238,7 @@ export default function CookiePolicy() {
             and reporting information anonymously. We use this information to improve our website
             and user experience.
           </p>
-          <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4">
+          <div className="bg-primary/10 border-l-4 border-primary p-4 mb-4">
             <p className="text-sm text-[#333] mb-2">
               <strong>When we ask permission first</strong>
             </p>
@@ -319,7 +319,7 @@ export default function CookiePolicy() {
                 href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="text-primary underline"
               >
                 https://policies.google.com/privacy
               </a>
@@ -368,7 +368,7 @@ export default function CookiePolicy() {
                 href="https://privacy.microsoft.com/en-us/privacystatement"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="text-primary underline"
               >
                 https://privacy.microsoft.com/privacystatement
               </a>
@@ -427,7 +427,7 @@ export default function CookiePolicy() {
                 href="https://www.facebook.com/privacy/policy/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="text-primary underline"
               >
                 https://www.facebook.com/privacy/policy/
               </a>
@@ -565,7 +565,7 @@ export default function CookiePolicy() {
                 href="https://tools.google.com/dlpage/gaoptout"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="text-primary underline"
               >
                 Google Analytics Opt-out Browser Add-on
               </a>
@@ -576,7 +576,7 @@ export default function CookiePolicy() {
                 href="https://www.facebook.com/settings/?tab=ads"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="text-primary underline"
               >
                 Facebook Ad Settings
               </a>
@@ -626,7 +626,7 @@ export default function CookiePolicy() {
             </li>
             <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Email:</strong>{' '}
-              <ContactEmail email={legal.email} className="text-blue-600 underline" />
+              <ContactEmail email={legal.email} className="text-primary underline" />
             </li>
             {legal.name && (
               <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
@@ -637,7 +637,7 @@ export default function CookiePolicy() {
             {phone && (
               <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
                 <strong>Phone:</strong>{' '}
-                <a href={`tel:${phone.tel}`} className="text-blue-600 underline">
+                <a href={`tel:${phone.tel}`} className="text-primary underline">
                   {phone.display}
                 </a>
               </li>
@@ -655,7 +655,7 @@ export default function CookiePolicy() {
           </h2>
           <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             For more information about how we handle your personal data, please see our{' '}
-            <Link href="/privacy-policy" className="text-blue-600 underline">
+            <Link href="/privacy-policy" className="text-primary underline">
               Privacy Policy
             </Link>
             .

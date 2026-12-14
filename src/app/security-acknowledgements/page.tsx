@@ -21,7 +21,7 @@ const index = () => {
     <div className="pt-[130px] pb-[54px]">
       <BreadcrumbSchema name={PAGE_NAME} path={CANONICAL_PATH} />
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
-        <div className="border-t-[5px] border-[#0073e6] pt-[25px] lato-font">
+        <div className="border-t-[5px] border-primary pt-[25px] lato-font">
           <h1 className="text-[1.875rem] leading-[1.875rem] font-[700] text-[#333] mt-[20px] mb-[25px]">
             Security Acknowledgements
           </h1>
@@ -42,7 +42,7 @@ const index = () => {
             If you believe you have found a security vulnerability, please refer to our{' '}
             <Link
               href="/vulnerability-disclosure-policy"
-              className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
+              className="text-primary font-[700] underline decoration-dotted hover:decoration-solid transition-all"
             >
               Vulnerability Disclosure Policy
             </Link>{' '}

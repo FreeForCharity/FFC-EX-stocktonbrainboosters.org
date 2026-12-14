@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
   // organization. The phone follows the footer's rule: shown only when both
   // halves are configured.
   const phone = publishedPhone()
-  const link = 'text-[#0062CC] underline'
+  const link = 'text-primary underline'
   const contact = (
     <>
       <ContactEmail email={legal.email} className={link} />
@@ -184,7 +184,7 @@ export default function PrivacyPolicy() {
                 href="https://privacy.microsoft.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0062CC] underline"
+                className="text-primary underline"
               >
                 https://privacy.microsoft.com/
               </a>
@@ -419,7 +419,7 @@ export default function PrivacyPolicy() {
             so the ad can still be credited if you accept — until you do, it is stripped from what
             the tags send. You can change your mind at any time via the Cookie Preferences link in
             the footer. See our{' '}
-            <Link href="/cookie-policy" className="text-[#0062CC] underline">
+            <Link href="/cookie-policy" className="text-primary underline">
               Cookie Policy
             </Link>{' '}
             for details.

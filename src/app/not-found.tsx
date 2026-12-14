@@ -15,9 +15,7 @@ export default function NotFound() {
       aria-labelledby="not-found-heading"
     >
       <div className="w-[90%] md:w-[80%] mx-auto text-center">
-        <p className="text-[0.875rem] font-semibold tracking-widest text-[#0073e6] uppercase">
-          404
-        </p>
+        <p className="text-[0.875rem] font-semibold tracking-widest text-primary uppercase">404</p>
         <h1
           id="not-found-heading"
           className="mt-4 text-[2.125rem] md:text-[2.625rem] font-bold text-[#333]"
@@ -31,13 +29,13 @@ export default function NotFound() {
         <div className="mt-10 flex items-center justify-center gap-4 flex-wrap">
           <Link
             href="/"
-            className="inline-flex items-center justify-center bg-[#0073e6] hover:bg-[#005BB7] text-white px-6 py-3 text-[1rem] font-semibold transition-colors"
+            className="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-white px-6 py-3 text-[1rem] font-semibold transition-colors"
           >
             Go to homepage
           </Link>
           <Link
             href={siteConfig.vulnerabilityDisclosurePath}
-            className="inline-flex items-center justify-center border border-[#0073e6] text-[#0073e6] hover:bg-[#0073e6] hover:text-white px-6 py-3 text-[1rem] font-semibold transition-colors"
+            className="inline-flex items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 text-[1rem] font-semibold transition-colors"
           >
             Report an issue
           </Link>

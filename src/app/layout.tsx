@@ -114,7 +114,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href={assetPath('/Images/figma-hero-img.webp')}
+          href={assetPath('/Images/StocktonBrainBoostersBanner.jpg')}
           fetchPriority="high"
         />
 

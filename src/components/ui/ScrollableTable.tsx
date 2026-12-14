@@ -42,7 +42,7 @@ export default function ScrollableTable({ label, className = '', children }: Scr
       aria-label={overflowing ? label : undefined}
       tabIndex={overflowing ? 0 : undefined}
       data-overflowing={overflowing ? 'true' : undefined}
-      className={`overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0567B1] ${className}`}
+      className={`overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${className}`}
     >
       {children}
     </div>

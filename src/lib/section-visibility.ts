@@ -2,6 +2,7 @@ import { isPending, isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 import { configuredTeam } from '@/data/team'
 import { results } from '@/data/results'
 import { configuredTestimonials, type Testimonial } from '@/data/testimonials'
+import { configuredPrograms } from '@/data/programs'
 
 /**
  * Self-hide predicates for the home-page sections whose copy is about the
@@ -62,4 +63,18 @@ export function resultsSectionVisible(): boolean {
 export function visibleTestimonials(): Testimonial[] {
   const own = isSupportingOrgSite()
   return configuredTestimonials.filter((t) => own || !t.supportingOrgOnly)
+}
+
+/**
+ * The charity's own programs (src/data/programs.ts), shown when at least one
+ * has a title. Uses the same #programs anchor as the supporting organization's
+ * block, which never renders on a charity's site.
+ */
+export function charityProgramsSectionVisible(): boolean {
+  return configuredPrograms.length > 0 && !programsSectionVisible()
+}
+
+/** Any programs section, for the #programs nav links. */
+export function anyProgramsSectionVisible(): boolean {
+  return programsSectionVisible() || charityProgramsSectionVisible()
 }

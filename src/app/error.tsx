@@ -37,7 +37,7 @@ export default function GlobalError({
           persists, please report it via our{' '}
           <Link
             href={siteConfig.vulnerabilityDisclosurePath}
-            className="text-[#0073e6] underline decoration-dotted hover:decoration-solid"
+            className="text-primary underline decoration-dotted hover:decoration-solid"
           >
             disclosure form
           </Link>
@@ -50,13 +50,13 @@ export default function GlobalError({
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center justify-center bg-[#0073e6] hover:bg-[#005BB7] text-white px-6 py-3 text-[1rem] font-semibold transition-colors"
+            className="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-white px-6 py-3 text-[1rem] font-semibold transition-colors"
           >
             Try again
           </button>
           <Link
             href="/"
-            className="inline-flex items-center justify-center border border-[#0073e6] text-[#0073e6] hover:bg-[#0073e6] hover:text-white px-6 py-3 text-[1rem] font-semibold transition-colors"
+            className="inline-flex items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 text-[1rem] font-semibold transition-colors"
           >
             Go home
           </Link>
