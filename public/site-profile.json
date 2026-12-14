@@ -1,12 +1,12 @@
 {
   "schemaVersion": "ffc.site-profile.v1",
   "siteId": "https://freeforcharity.github.io",
-  "siteName": "Free For Charity",
+  "siteName": "Stockton Brain Boosters",
   "canonicalUrl": "https://freeforcharity.github.io",
   "organization": {
-    "name": "Free For Charity",
-    "ein": "46-2471893",
-    "nonprofitStatus": "https://schema.org/Nonprofit501c3"
+    "name": "Stockton Brain Boosters",
+    "ein": "43-2809426",
+    "nonprofitStatus": null
   },
   "supportedBy": {
     "name": "Free For Charity",
@@ -18,7 +18,7 @@
     "branch": "main"
   },
   "contacts": {
-    "primaryEmail": "clarkemoyer@freeforcharity.org",
+    "primaryEmail": "stocktonbrainboosters@gmail.com",
     "vulnerabilityDisclosureUrl": "https://freeforcharity.github.io/vulnerability-disclosure-policy"
   },
   "profileEndpoints": {
