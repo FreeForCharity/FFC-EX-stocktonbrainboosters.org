@@ -8,8 +8,8 @@ import { siteConfig } from '@/lib/site.config'
 // Team members are sourced from src/data/team/*.json (aggregated in
 // src/data/team.ts). To change the team, edit those JSON files — no need to
 // touch this component. Each card renders an initials monogram (no photos) and
-// links to the member's LinkedIn when one is provided. The first three members
-// render in the top row and the remaining members in a second row.
+// links to the member's LinkedIn when one is provided. Cards share a centered,
+// compact row on large screens and wrap on narrower screens.
 /**
  * The section heading, "The <name> Team". A name that already starts with the
  * article keeps its own ("The Brain Injury Research Foundation Team", not
@@ -30,9 +30,6 @@ const index = () => {
   // a visible "awaiting information" placeholder instead — see PendingField.
   if (!teamSectionVisible()) return null
 
-  const topRow = configuredTeam.slice(0, 3)
-  const bottomRow = configuredTeam.slice(3)
-
   return (
     <div id="team" className="py-[50px]">
       <h2 className="font-[400] text-[2.5rem] lg:text-[3rem]  tracking-[0] text-center mx-auto mb-[50px] faustina-font">
@@ -42,9 +39,9 @@ const index = () => {
       {configuredTeam.length === 0 && (
         <PendingNote className="text-center text-[1.25rem] text-gray-700 lato-font" />
       )}
-      <div className="w-[90%] mx-auto py-[40px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  items-stretch justify-center mb-[50px] gap-[30px]">
-          {topRow.map((member) => (
+      <div className="mx-auto w-[90%] py-[40px]">
+        <div className="mx-auto mb-[50px] grid w-full max-w-[1100px] grid-cols-1 items-stretch justify-items-center gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {configuredTeam.map((member) => (
             <TeamMemberCard
               key={member.name}
               name={member.name}
@@ -53,18 +50,6 @@ const index = () => {
             />
           ))}
         </div>
-        {bottomRow.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-center mt-[40px] gap-[30px]">
-            {bottomRow.map((member) => (
-              <TeamMemberCard
-                key={member.name}
-                name={member.name}
-                role={member.role}
-                linkedinUrl={member.linkedinUrl}
-              />
-            ))}
-          </div>
-        )}
       </div>
     </div>
   )

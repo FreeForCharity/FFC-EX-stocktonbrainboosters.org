@@ -53,3 +53,6 @@ next-env.d.ts
 # `npx`/`npm` invocation regenerates it, and committing it would reintroduce a
 # second, unhardened dependency source.
 package-lock.json
+
+# other
+.idea/
