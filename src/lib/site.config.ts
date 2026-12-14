@@ -261,9 +261,8 @@ export const siteConfig: SiteConfig = {
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'Stockton Brain Boosters accomplishes its mission through fundraising, donations, sponsorships, educational activities, and student enrichment initiatives.',
-  shortDescription:
-    'Stockton Brain Boosters supports student enrichment programs in Stockton, MO through fundraising, donations, sponsorships.',
+    'We accomplish our mission through fundraising, donations, sponsorships, and student enrichment programs.',
+  shortDescription: 'We support student enrichment programs in Stockton, Missouri',
   // Bare origin only (drift-check enforced). The template deploys to the
   // GitHub Pages default URL; the /FFC-IN-FFC_Single_Page_Template subpath
   // comes from NEXT_PUBLIC_BASE_PATH, which siteUrl() folds in at build time.

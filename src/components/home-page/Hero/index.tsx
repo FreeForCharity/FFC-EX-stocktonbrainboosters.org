@@ -37,21 +37,11 @@ const CharityHeroBackground = () => {
                 </div>
               </div>
             </div>
-            <div className="absolute right-[2.22%] top-0 w-[42%] translate-y-[61.667%] sm:w-[300px] lg:w-[450px]">
-              <Image
-                src={assetPath('/Images/BrainBoostersLogoText.jpg')}
-                alt="Brain Boosters Stockton Missouri"
-                width={331}
-                height={89}
-                sizes="(max-width: 639px) 38vw, (max-width: 1023px) 300px, 450px"
-                className="h-auto w-full"
-              />
-            </div>
           </div>
         </div>
       </div>
 
-      <div className="hero-container relative z-10 mx-auto w-[90%] max-w-[1280px] pb-10 pt-32 text-white sm:pt-52 lg:pt-80 lg:px-[20px]">
+      <div className="hero-container relative z-10 mx-auto w-[90%] max-w-[1280px] pb-10 pt-32 text-white sm:pt-30 lg:pt-40 lg:px-[20px]">
         <div className="w-full max-w-[760px]">
           <h1 className="text-[3.125rem] lg:text-[3.75rem] font-[500] text-[#FFFFFF] leading-[120%] mb-[20px] faustina-font">
             Welcome to <br /> {siteConfig.name}

@@ -104,7 +104,7 @@ const Header: React.FC = () => {
               >
                 <Link href="/" onClick={handleLinkClick} className="block">
                   <Image
-                    src={assetPath('/Images/StocktonBrainBoostersLogoSmall.jpg')}
+                    src={assetPath('/Images/BrainBoostersLogoText.jpg')}
                     alt={siteConfig.name}
                     width={256}
                     height={218}
