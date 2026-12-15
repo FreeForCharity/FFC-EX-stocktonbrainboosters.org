@@ -32,7 +32,7 @@ const SCROLL_OFFSET = 100
 const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Home', path: '/#hero' },
   { label: 'Mission', path: '/#mission' },
-  { label: 'Programs', path: '/#programs' },
+  { label: 'Ways to Give', path: '/#programs' },
   { label: 'Volunteer', path: '/#volunteer' },
   { label: 'Donate', path: '/#donate' },
   { label: 'FAQ', path: '/#faq' },

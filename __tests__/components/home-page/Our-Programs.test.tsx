@@ -11,7 +11,7 @@ describe('Our-Programs', () => {
 
   it('renders the section heading', () => {
     render(<OurPrograms />)
-    expect(screen.getByRole('heading', { name: /Our Programs/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Ways to Give/i })).toBeInTheDocument()
   })
 
   it('mounts under the #programs section landmark id', () => {

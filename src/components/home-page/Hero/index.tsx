@@ -67,7 +67,7 @@ const CharityHeroBackground = () => {
                 href="#programs"
                 className="top-[442px] w-[173px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-primary text-[1.25rem] font-[400] leading-[100%] whitespace-nowrap lato-font"
               >
-                Our Programs
+                Ways to Give
               </a>
             )}
           </div>

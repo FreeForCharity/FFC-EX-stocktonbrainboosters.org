@@ -12,7 +12,7 @@ const index = () => {
     <div id="programs" className="py-[52px]">
       <div className="w-[90%] lg:px-[20px] mx-auto">
         <h2 className="font-[400] text-[2.5rem] lg:text-[3rem]  tracking-[0] text-center mx-auto mb-[50px] faustina-font">
-          Our Programs
+          Ways to Give
         </h2>
 
         <div className="lg:pl-[50px]">

@@ -37,7 +37,7 @@ This guide identifies all the content you need to provide to replace the Free Fo
 | Navigation Menu | Menu Item 1 - Link  | "/#hero"                         |              |
 | Navigation Menu | Menu Item 2 - Label | "Mission"                        |              |
 | Navigation Menu | Menu Item 2 - Link  | "/#mission"                      |              |
-| Navigation Menu | Menu Item 3 - Label | "Programs"                       |              |
+| Navigation Menu | Menu Item 3 - Label | "Ways to Give"                   |              |
 | Navigation Menu | Menu Item 3 - Link  | "/#programs"                     |              |
 | Navigation Menu | Menu Item 4 - Label | "Volunteer"                      |              |
 | Navigation Menu | Menu Item 4 - Link  | "/#volunteer"                    |              |
@@ -65,7 +65,7 @@ This is the first thing visitors see - it includes your main message and a circu
 | Hero    | Primary Button Link       | "#volunteer"                                                              |                                                                                                      |
 | Hero    | Secondary Button 1 Text   | "Donate"                                                                  |                                                                                                      |
 | Hero    | Secondary Button 1 Link   | "#donate"                                                                 |                                                                                                      |
-| Hero    | Secondary Button 2 Text   | "Our Programs"                                                            |                                                                                                      |
+| Hero    | Secondary Button 2 Text   | "Ways to Give"                                                            |                                                                                                      |
 | Hero    | Secondary Button 2 Link   | "#programs"                                                               |                                                                                                      |
 | Hero    | Background Color - Top    | #2E6F8E (dark blue)                                                       | _(Hex color code like #RRGGBB)_                                                                      |
 | Hero    | Background Color - Bottom | #F57C20 (orange)                                                          | _(Hex color code like #RRGGBB)_                                                                      |
@@ -205,7 +205,7 @@ Highlight special features or aspects of your charity. Free For Charity uses thi
 
 ---
 
-## 10. PROGRAMS SECTION
+## 10. INITIATIVES SECTION
 
 Describe the programs or services your charity offers.
 
@@ -213,7 +213,7 @@ Describe the programs or services your charity offers.
 
 | Section  | Variable                          | Current Free For Charity Content                                                                           | Your Content                                                 |
 | -------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Programs | Section Heading                   | "Our Programs"                                                                                             |                                                              |
+| Programs | Section Heading                   | "Ways to Give"                                                                                             |                                                              |
 | Programs | Program 1 - Icon                  | `/Svgs/FFC-Domains.svg`                                                                                    | _(Icon representing your program, recommended: 56px × 56px)_ |
 | Programs | Program 1 - Name                  | "FFC Domains"                                                                                              | _(Your program name)_                                        |
 | Programs | Program 1 - Description           | "Provides free .org domain names, Microsoft 365 with Outlook email, & Microsoft Teams to 501c3 charities." | _(Brief description of what this program does)_              |
@@ -388,7 +388,7 @@ The footer appears at the bottom of every page and contains important links and 
 | Footer  | Quick Link 1 - URL  | "/#hero"                          |                                    |
 | Footer  | Quick Link 2 - Text | "Mission"                         |                                    |
 | Footer  | Quick Link 2 - URL  | "/#mission"                       |                                    |
-| Footer  | Quick Link 3 - Text | "Programs"                        |                                    |
+| Footer  | Quick Link 3 - Text | "Ways to Give"                    |                                    |
 | Footer  | Quick Link 3 - URL  | "/#programs"                      |                                    |
 | Footer  | Quick Link 4 - Text | "Events"                          |                                    |
 | Footer  | Quick Link 4 - URL  | "/#events"                        |                                    |
@@ -515,7 +515,7 @@ When implementing these changes:
 - **Events section**: Edit `src/components/home-page/Events/index.tsx`
 - **Donate section**: Edit `src/components/home-page/SupportFreeForCharity/index.tsx`
 - **Endowment section**: Edit `src/components/home-page/Endowment-Features/index.tsx`
-- **Programs section**: Edit `src/components/home-page/Our-Programs/index.tsx`
+- **Ways to Give section**: Edit `src/components/home-page/Our-Programs/index.tsx`
 - **FAQ section**: Edit `src/components/home-page/FrequentlyAskedQuestions/index.tsx`
 - **Team section**: Edit `src/components/home-page/TheFreeForCharityTeam/index.tsx`
 - **Footer**: The footer's per-charity values (EIN, phone, addresses, GuideStar links, social, email) come from `src/lib/site.config.ts`. Edit `src/components/footer/index.tsx` only for structural/markup changes (e.g. the endorsement seal image).

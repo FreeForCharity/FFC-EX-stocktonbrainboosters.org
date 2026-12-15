@@ -142,7 +142,9 @@ const Footer: React.FC = () => {
                 { name: 'Mission', href: '/#mission' },
                 // Programs / Events / FAQ self-hide (section-visibility.ts /
                 // eventsSectionVisible); drop the dead quick-link too.
-                ...(anyProgramsSectionVisible() ? [{ name: 'Programs', href: '/#programs' }] : []),
+                ...(anyProgramsSectionVisible()
+                  ? [{ name: 'Ways to Give', href: '/#programs' }]
+                  : []),
                 ...(showEventsLink ? [{ name: 'Events', href: '/#events' }] : []),
                 // The sections behind these anchors always render; a pending
                 // donation / volunteer URL also shows its placeholder here.
