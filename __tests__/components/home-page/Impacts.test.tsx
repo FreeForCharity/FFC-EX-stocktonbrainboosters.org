@@ -32,4 +32,37 @@ describe('Impacts', () => {
     expect(articleTitles).toEqual(expectedTitles.slice(0, 3))
     expect(document.getElementById('impacts')).toBeInTheDocument()
   })
+
+  it('renders each recent impact collapsed by default', () => {
+    render(<Impacts />)
+
+    const articles = screen.getAllByRole('article')
+
+    expect(articles).toHaveLength(3)
+    articles.forEach((article) => {
+      expect(article.querySelector('details')).not.toHaveAttribute('open')
+    })
+  })
+
+  it('shows donation and clickable contact details after each recent impact', () => {
+    render(<Impacts />)
+
+    const articles = screen.getAllByRole('article')
+
+    expect(articles).toHaveLength(3)
+    articles.forEach((article) => {
+      expect(within(article).getByText('To donate or get involved:')).toBeInTheDocument()
+      expect(
+        within(article).getByRole('link', { name: 'StocktonBrainBoosters@gmail.com' })
+      ).toHaveAttribute('href', 'mailto:StocktonBrainBoosters@gmail.com')
+      expect(within(article).getByRole('link', { name: '417-809-8473' })).toHaveAttribute(
+        'href',
+        'tel:+14178098473'
+      )
+      expect(within(article).getByRole('link', { name: 'send a text' })).toHaveAttribute(
+        'href',
+        'sms:+14178098473'
+      )
+    })
+  })
 })

@@ -1,5 +1,7 @@
 import React from 'react'
+import Image from 'next/image'
 import { impacts } from '@/data/impacts'
+import { assetPath } from '@/lib/assetPath'
 import { impactsSectionVisible } from '@/lib/section-visibility'
 
 const formatImpactDate = (date: string) =>
@@ -64,20 +66,66 @@ const Impacts = () => {
                   key={`${impact.date}-${impact.title}`}
                   className="rounded-lg border border-[#D20B39]/30 bg-white p-6 shadow-sm sm:p-8"
                 >
-                  <header className="mb-4">
-                    <time
-                      dateTime={impact.date}
-                      className="mb-2 block text-sm text-gray-600 lato-font"
-                    >
-                      {formatImpactDate(impact.date)}
-                    </time>
-                    <h4 className="text-[1.375rem] font-bold leading-snug lato-font">
-                      {impact.title}
-                    </h4>
-                  </header>
-                  <p className="whitespace-pre-line text-[1.0625rem] leading-[150%] lato-font">
-                    {impact.description}
-                  </p>
+                  <details className="group">
+                    <summary className="relative cursor-pointer list-none pr-10 [&::-webkit-details-marker]:hidden">
+                      <time
+                        dateTime={impact.date}
+                        className="mb-2 block text-sm text-gray-600 lato-font"
+                      >
+                        {formatImpactDate(impact.date)}
+                      </time>
+                      <h4 className="text-[1.375rem] font-bold leading-snug lato-font">
+                        {impact.title}
+                      </h4>
+                      <span
+                        className="absolute right-0 top-1 flex h-6 w-6 items-center justify-center"
+                        aria-hidden="true"
+                      >
+                        <Image
+                          src={assetPath('/Svgs/down-arrow.svg')}
+                          alt=""
+                          width={42}
+                          height={19}
+                          className="group-open:hidden"
+                        />
+                        <Image
+                          src={assetPath('/Svgs/up-arrow.svg')}
+                          alt=""
+                          width={42}
+                          height={17}
+                          className="hidden group-open:block"
+                        />
+                      </span>
+                    </summary>
+                    <div className="mt-4">
+                      <p className="whitespace-pre-line text-[1.0625rem] leading-[150%] lato-font">
+                        {impact.description}
+                      </p>
+                      <footer className="mt-5 border-t border-gray-200 pt-4 text-[1rem] leading-[150%] lato-font">
+                        <p>To donate or get involved:</p>
+                        <p>
+                          Email:{' '}
+                          <a
+                            href="mailto:StocktonBrainBoosters@gmail.com"
+                            className="text-primary underline"
+                          >
+                            StocktonBrainBoosters@gmail.com
+                          </a>
+                        </p>
+                        <p>
+                          Call or Text:{' '}
+                          <a href="tel:+14178098473" className="text-primary underline">
+                            417-809-8473
+                          </a>{' '}
+                          (Jill Scheidt;{' '}
+                          <a href="sms:+14178098473" className="text-primary underline">
+                            send a text
+                          </a>
+                          )
+                        </p>
+                      </footer>
+                    </div>
+                  </details>
                 </article>
               ))}
             </div>
