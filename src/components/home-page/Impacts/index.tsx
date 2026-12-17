@@ -3,6 +3,8 @@ import Image from 'next/image'
 import { impacts } from '@/data/impacts'
 import { assetPath } from '@/lib/assetPath'
 import { impactsSectionVisible } from '@/lib/section-visibility'
+import { isPending, mailtoHref, publishedPhone, siteConfig } from '@/lib/site.config'
+import PendingNote from '@/components/ui/PendingNote'
 
 const formatImpactDate = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
@@ -16,6 +18,10 @@ const Impacts = () => {
   if (!impactsSectionVisible()) return null
 
   const recentImpacts = impacts.slice(0, 3)
+  const email = siteConfig.contactEmail.trim()
+  const phone = publishedPhone()
+  const emailPending = isPending('email')
+  const phonePending = isPending('phone')
 
   return (
     <section id="impacts" aria-labelledby="impacts-heading" className="py-[52px]">
@@ -103,26 +109,41 @@ const Impacts = () => {
                       </p>
                       <footer className="mt-5 border-t border-gray-200 pt-4 text-[1rem] leading-[150%] lato-font">
                         <p>To donate or get involved:</p>
-                        <p>
-                          Email:{' '}
-                          <a
-                            href="mailto:StocktonBrainBoosters@gmail.com"
-                            className="text-primary underline"
-                          >
-                            StocktonBrainBoosters@gmail.com
-                          </a>
-                        </p>
-                        <p>
-                          Call or Text:{' '}
-                          <a href="tel:+14178098473" className="text-primary underline">
-                            417-809-8473
-                          </a>{' '}
-                          (Jill Scheidt;{' '}
-                          <a href="sms:+14178098473" className="text-primary underline">
-                            send a text
-                          </a>
+                        {emailPending ? (
+                          <div>
+                            <p>Email:</p>
+                            <PendingNote />
+                          </div>
+                        ) : (
+                          email && (
+                            <p>
+                              Email:{' '}
+                              <a href={mailtoHref()} className="text-primary underline">
+                                {email}
+                              </a>
+                            </p>
                           )
-                        </p>
+                        )}
+                        {phonePending ? (
+                          <div>
+                            <p>Call or Text:</p>
+                            <PendingNote />
+                          </div>
+                        ) : (
+                          phone && (
+                            <p>
+                              Call or Text:{' '}
+                              <a href={`tel:${phone.tel}`} className="text-primary underline">
+                                {phone.display}
+                              </a>{' '}
+                              (
+                              <a href={`sms:${phone.tel}`} className="text-primary underline">
+                                send a text
+                              </a>
+                              )
+                            </p>
+                          )
+                        )}
                       </footer>
                     </div>
                   </details>

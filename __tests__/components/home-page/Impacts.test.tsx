@@ -1,5 +1,7 @@
 import React from 'react'
 import { render, screen, within } from '@testing-library/react'
+import { PENDING_TEXT } from '@/lib/site.config'
+import { asCharitySite, CHARITY, restoreSiteConfig } from '../../helpers/site-identity'
 
 const mockImpacts = [
   { date: '2026-12-13', title: 'Newest update', description: 'Newest post body' },
@@ -17,6 +19,8 @@ jest.mock('@/data/impacts', () => ({
 import Impacts from '../../../src/components/home-page/Impacts'
 
 describe('Impacts', () => {
+  afterEach(restoreSiteConfig)
+
   it('shows all archive entries but only the three most recent posts', () => {
     render(<Impacts />)
 
@@ -45,6 +49,7 @@ describe('Impacts', () => {
   })
 
   it('shows donation and clickable contact details after each recent impact', () => {
+    asCharitySite()
     render(<Impacts />)
 
     const articles = screen.getAllByRole('article')
@@ -52,17 +57,42 @@ describe('Impacts', () => {
     expect(articles).toHaveLength(3)
     articles.forEach((article) => {
       expect(within(article).getByText('To donate or get involved:')).toBeInTheDocument()
-      expect(
-        within(article).getByRole('link', { name: 'StocktonBrainBoosters@gmail.com' })
-      ).toHaveAttribute('href', 'mailto:StocktonBrainBoosters@gmail.com')
-      expect(within(article).getByRole('link', { name: '417-809-8473' })).toHaveAttribute(
+      expect(within(article).getByRole('link', { name: CHARITY.contactEmail! })).toHaveAttribute(
         'href',
-        'tel:+14178098473'
+        `mailto:${CHARITY.contactEmail}`
+      )
+      expect(within(article).getByRole('link', { name: CHARITY.phone!.display })).toHaveAttribute(
+        'href',
+        `tel:${CHARITY.phone!.tel}`
       )
       expect(within(article).getByRole('link', { name: 'send a text' })).toHaveAttribute(
         'href',
-        'sms:+14178098473'
+        `sms:${CHARITY.phone!.tel}`
       )
     })
+  })
+
+  it('shows plain-text placeholders and no contact links while email and phone are pending', () => {
+    asCharitySite({
+      contactEmail: '',
+      phone: { display: '', tel: '' },
+      pending: ['email', 'phone'],
+    })
+    const { container } = render(<Impacts />)
+
+    expect(within(container).getAllByText(PENDING_TEXT)).toHaveLength(6)
+    expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
+    expect(container.querySelector('a[href^="tel:"]')).toBeNull()
+    expect(container.querySelector('a[href^="sms:"]')).toBeNull()
+  })
+
+  it('omits empty, unpublished contact details when they are not pending', () => {
+    asCharitySite({ contactEmail: '', phone: { display: '', tel: '' } })
+    const { container } = render(<Impacts />)
+
+    expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
+    expect(container.querySelector('a[href^="tel:"]')).toBeNull()
+    expect(container.querySelector('a[href^="sms:"]')).toBeNull()
+    expect(within(container).queryByText(PENDING_TEXT)).not.toBeInTheDocument()
   })
 })
