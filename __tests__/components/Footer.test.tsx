@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import Footer from '../../src/components/footer'
 import { PENDING_TEXT, isPending, siteConfig } from '../../src/lib/site.config'
@@ -23,6 +23,15 @@ describe('Footer component', () => {
   it('should display Quick Links section', () => {
     render(<Footer />)
     expect(screen.getByText('Quick Links')).toBeInTheDocument()
+  })
+
+  it('should link to the Impact section from Quick Links', () => {
+    render(<Footer />)
+    const quickLinks = screen.getByRole('navigation', { name: 'Quick links' })
+    expect(within(quickLinks).getByRole('link', { name: 'Impact' })).toHaveAttribute(
+      'href',
+      '/#impacts'
+    )
   })
 
   it('should display Contact Us section with contact information', () => {

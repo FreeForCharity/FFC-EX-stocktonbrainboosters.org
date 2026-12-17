@@ -17,6 +17,7 @@ jest.mock('@/data/team', () => ({
   team: [{ name: 'Sample Member', role: 'Volunteer' }],
   configuredTeam: [],
 }))
+jest.mock('@/data/impacts', () => ({ impacts: [] }))
 
 import { siteConfig } from '@/lib/site.config'
 import Header from '@/components/header'
@@ -52,6 +53,7 @@ describe('nav links respect section visibility', () => {
     render(<Header />)
     expect(screen.queryAllByText('Team')).toHaveLength(0)
     expect(screen.queryAllByText('Ways to Give')).toHaveLength(0)
+    expect(screen.queryAllByText('Impact')).toHaveLength(0)
     // A section that does not self-hide keeps its link.
     expect(screen.queryAllByText('Mission').length).toBeGreaterThan(0)
   })
@@ -102,6 +104,7 @@ describe('nav links respect section visibility', () => {
     render(<Footer />)
     expect(screen.queryAllByText('Team')).toHaveLength(0)
     expect(screen.queryAllByText('Ways to Give')).toHaveLength(0)
+    expect(screen.queryAllByText('Impact')).toHaveLength(0)
     expect(screen.queryAllByText('Events')).toHaveLength(0)
   })
 

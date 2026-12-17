@@ -30,6 +30,11 @@ describe('Header component', () => {
     expect(screen.getByText('Home')).toBeInTheDocument()
   })
 
+  it('should link to the Impact section', () => {
+    render(<Header />)
+    expect(screen.getByRole('link', { name: 'Impact' })).toHaveAttribute('href', '/#impacts')
+  })
+
   it('should have navigation links', () => {
     render(<Header />)
     // Check that navigation has at least some links
