@@ -13,13 +13,13 @@ const CharityHeroBackground = () => {
   return (
     <section id="hero" className="w-full bg-primary text-white">
       <div className="relative pt-[80px]">
-        <div className="relative aspect-[4/1] w-full">
+        <div className="relative mx-auto aspect-[4/1] w-full max-w-[1280px]">
           <Image
             src={assetPath('/Images/StocktonBrainBoostersBanner.jpg')}
             alt=""
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 1280px) 100vw, 1280px"
             className="object-cover"
           />
           <div className="absolute inset-x-0 bottom-0 mx-auto w-[90%] max-w-[1280px]">

@@ -30,6 +30,12 @@ describe('Hero', () => {
     expect(container.querySelector('#hero')).not.toBeNull()
   })
 
+  it('constrains the banner to the centered hero container width', () => {
+    const { container } = render(<Hero />)
+    const banner = container.querySelector('img[src*="StocktonBrainBoostersBanner.jpg"]')
+    expect(banner?.parentElement).toHaveClass('max-w-[1280px]')
+  })
+
   it("keeps the supporting organization's strapline and Ways to Give link on its own site", () => {
     asSupporterSite()
     render(<Hero />)
