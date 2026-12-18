@@ -59,7 +59,7 @@ export default function TeamMemberCard({ name, role, linkedinUrl }: TeamMemberCa
         aria-hidden="true"
         className="relative w-[200px] h-[200px] mb-6 rounded-full overflow-hidden ring-4 ring-white shadow-xl bg-primary text-paper flex items-center justify-center"
       >
-        <span className="text-[6rem] font-[400] leading-none lato-font select-none">
+        <span className="text-[4rem] font-[400] leading-none lato-font select-none">
           {memberInitials(name)}
         </span>
       </div>
