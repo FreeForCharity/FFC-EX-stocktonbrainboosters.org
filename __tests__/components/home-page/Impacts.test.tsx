@@ -21,7 +21,7 @@ import Impacts from '../../../src/components/home-page/Impacts'
 describe('Impacts', () => {
   afterEach(restoreSiteConfig)
 
-  it('shows all archive entries but only the three most recent posts', () => {
+  it('shows only prior posts in the archive and the three most recent posts separately', () => {
     render(<Impacts />)
 
     const archiveItems = screen.getAllByRole('listitem')
@@ -30,25 +30,24 @@ describe('Impacts', () => {
     })
     const expectedTitles = mockImpacts.map((impact) => impact.title)
 
+    expect(screen.getByRole('heading', { name: 'Prior Updates' })).toBeInTheDocument()
     expect(archiveItems.map((item) => item.querySelector('h4')?.textContent)).toEqual(
-      expectedTitles
+      expectedTitles.slice(3)
     )
     expect(articleTitles).toEqual(expectedTitles.slice(0, 3))
     expect(document.getElementById('impacts')).toBeInTheDocument()
   })
 
-  it('lets readers open posts older than the three recent ones from the archive', () => {
+  it('lets readers open prior posts from the archive', () => {
     render(<Impacts />)
 
     const archiveItems = screen.getAllByRole('listitem')
 
-    archiveItems.slice(0, 3).forEach((item) => {
-      expect(item.querySelector('details')).toBeNull()
-    })
-    const older = archiveItems[3].querySelector('details')
-    expect(older).not.toBeNull()
-    expect(older).not.toHaveAttribute('open')
-    expect(within(archiveItems[3]).getByText('Older post body')).toBeInTheDocument()
+    expect(archiveItems).toHaveLength(1)
+    const prior = archiveItems[0].querySelector('details')
+    expect(prior).not.toBeNull()
+    expect(prior).not.toHaveAttribute('open')
+    expect(within(archiveItems[0]).getByText('Older post body')).toBeInTheDocument()
   })
 
   it('renders each recent impact collapsed by default', () => {

@@ -18,6 +18,7 @@ const Impacts = () => {
   if (!impactsSectionVisible()) return null
 
   const recentImpacts = impacts.slice(0, 3)
+  const priorImpacts = impacts.slice(3)
   const email = siteConfig.contactEmail.trim()
   const phone = publishedPhone()
   const emailPending = isPending('email')
@@ -39,10 +40,10 @@ const Impacts = () => {
               id="impact-archive-heading"
               className="mb-5 text-[1.625rem] font-[600] leading-[120%] lato-font"
             >
-              All Updates
+              Prior Updates
             </h3>
             <ol className="space-y-5">
-              {impacts.map((impact, index) => {
+              {priorImpacts.map((impact) => {
                 const heading = (
                   <>
                     <time
@@ -61,21 +62,12 @@ const Impacts = () => {
                     key={`${impact.date}-${impact.title}`}
                     className="border-b border-gray-200 pb-4"
                   >
-                    {/*
-                      Only the newest three posts appear under Recent Updates, so
-                      older posts open here instead; otherwise their text would
-                      not be on the page at all.
-                    */}
-                    {index < recentImpacts.length ? (
-                      heading
-                    ) : (
-                      <details>
-                        <summary className="cursor-pointer">{heading}</summary>
-                        <p className="mt-2 whitespace-pre-line text-[1rem] leading-[150%] lato-font">
-                          {impact.description}
-                        </p>
-                      </details>
-                    )}
+                    <details>
+                      <summary className="cursor-pointer">{heading}</summary>
+                      <p className="mt-2 whitespace-pre-line text-[1rem] leading-[150%] lato-font">
+                        {impact.description}
+                      </p>
+                    </details>
                   </li>
                 )
               })}
