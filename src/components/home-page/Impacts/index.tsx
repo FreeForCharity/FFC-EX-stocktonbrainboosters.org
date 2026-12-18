@@ -42,20 +42,43 @@ const Impacts = () => {
               All Updates
             </h3>
             <ol className="space-y-5">
-              {impacts.map((impact) => (
-                <li
-                  key={`${impact.date}-${impact.title}`}
-                  className="border-b border-gray-200 pb-4"
-                >
-                  <time
-                    dateTime={impact.date}
-                    className="mb-1 block text-sm text-gray-600 lato-font"
+              {impacts.map((impact, index) => {
+                const heading = (
+                  <>
+                    <time
+                      dateTime={impact.date}
+                      className="mb-1 block text-sm text-gray-600 lato-font"
+                    >
+                      {formatImpactDate(impact.date)}
+                    </time>
+                    <h4 className="text-base font-semibold leading-snug lato-font">
+                      {impact.title}
+                    </h4>
+                  </>
+                )
+                return (
+                  <li
+                    key={`${impact.date}-${impact.title}`}
+                    className="border-b border-gray-200 pb-4"
                   >
-                    {formatImpactDate(impact.date)}
-                  </time>
-                  <h4 className="text-base font-semibold leading-snug lato-font">{impact.title}</h4>
-                </li>
-              ))}
+                    {/*
+                      Only the newest three posts appear under Recent Updates, so
+                      older posts open here instead; otherwise their text would
+                      not be on the page at all.
+                    */}
+                    {index < recentImpacts.length ? (
+                      heading
+                    ) : (
+                      <details>
+                        <summary className="cursor-pointer">{heading}</summary>
+                        <p className="mt-2 whitespace-pre-line text-[1rem] leading-[150%] lato-font">
+                          {impact.description}
+                        </p>
+                      </details>
+                    )}
+                  </li>
+                )
+              })}
             </ol>
           </aside>
 

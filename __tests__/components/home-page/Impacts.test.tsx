@@ -37,6 +37,20 @@ describe('Impacts', () => {
     expect(document.getElementById('impacts')).toBeInTheDocument()
   })
 
+  it('lets readers open posts older than the three recent ones from the archive', () => {
+    render(<Impacts />)
+
+    const archiveItems = screen.getAllByRole('listitem')
+
+    archiveItems.slice(0, 3).forEach((item) => {
+      expect(item.querySelector('details')).toBeNull()
+    })
+    const older = archiveItems[3].querySelector('details')
+    expect(older).not.toBeNull()
+    expect(older).not.toHaveAttribute('open')
+    expect(within(archiveItems[3]).getByText('Older post body')).toBeInTheDocument()
+  })
+
   it('renders each recent impact collapsed by default', () => {
     render(<Impacts />)
 
