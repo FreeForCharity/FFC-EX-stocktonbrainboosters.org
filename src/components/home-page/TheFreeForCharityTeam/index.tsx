@@ -40,14 +40,21 @@ const index = () => {
         <PendingNote className="text-center text-[1.25rem] text-gray-700 lato-font" />
       )}
       <div className="mx-auto w-[90%] py-[40px]">
-        <div className="mx-auto mb-[50px] grid w-full max-w-[1100px] grid-cols-1 items-stretch justify-items-center gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Flex-wrap rather than a grid so a partial last row (e.g. a 5th
+            member) is centered instead of sitting alone at the left. Widths
+            keep the 1 / 2 / 4-across layout of the earlier grid. */}
+        <div className="mx-auto mb-[50px] flex w-full max-w-[1100px] flex-wrap items-stretch justify-center gap-x-4 gap-y-10">
           {configuredTeam.map((member) => (
-            <TeamMemberCard
+            <div
               key={member.name}
-              name={member.name}
-              role={member.role}
-              linkedinUrl={member.linkedinUrl}
-            />
+              className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]"
+            >
+              <TeamMemberCard
+                name={member.name}
+                role={member.role}
+                linkedinUrl={member.linkedinUrl}
+              />
+            </div>
           ))}
         </div>
       </div>
