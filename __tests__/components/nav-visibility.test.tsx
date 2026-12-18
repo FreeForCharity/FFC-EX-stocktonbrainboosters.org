@@ -17,6 +17,7 @@ jest.mock('@/data/team', () => ({
   team: [{ name: 'Sample Member', role: 'Volunteer' }],
   configuredTeam: [],
 }))
+jest.mock('@/data/impacts', () => ({ impacts: [] }))
 
 import { siteConfig } from '@/lib/site.config'
 import Header from '@/components/header'
@@ -45,54 +46,55 @@ describe('nav links respect section visibility', () => {
     }
   })
 
-  it('Header drops Team (empty data) and Programs (flag off) links', () => {
+  it('Header drops Team (empty data) and Ways to Give (flag off) links', () => {
     // Nothing pending: a pending team keeps its section (and link) visible.
     asCharitySite()
     siteConfig.sections.showPrograms = false
     render(<Header />)
     expect(screen.queryAllByText('Team')).toHaveLength(0)
-    expect(screen.queryAllByText('Programs')).toHaveLength(0)
+    expect(screen.queryAllByText('Ways to Give')).toHaveLength(0)
+    expect(screen.queryAllByText('Impact')).toHaveLength(0)
     // A section that does not self-hide keeps its link.
     expect(screen.queryAllByText('Mission').length).toBeGreaterThan(0)
   })
 
-  it('Header keeps the Programs and FAQ links on the supporting organization site', () => {
+  it('Header keeps the Ways to Give and FAQ links on the supporting organization site', () => {
     asSupporterSite()
     siteConfig.sections.showPrograms = true
     render(<Header />)
-    expect(screen.queryAllByText('Programs').length).toBeGreaterThan(0)
+    expect(screen.queryAllByText('Ways to Give').length).toBeGreaterThan(0)
     expect(screen.queryAllByText('FAQ').length).toBeGreaterThan(0)
   })
 
   // The Programs and FAQ sections carry the supporting organization's own copy
   // and do not render on a charity's site, flags or no flags — so neither may
   // a link to their anchors.
-  it('Header drops Programs and FAQ on a charity site even with the flags on', () => {
+  it('Header drops Ways to Give and FAQ on a charity site even with the flags on', () => {
     asCharitySite()
     siteConfig.sections.showPrograms = true
     render(<Header />)
-    expect(screen.queryAllByText('Programs')).toHaveLength(0)
+    expect(screen.queryAllByText('Ways to Give')).toHaveLength(0)
     expect(screen.queryAllByText('FAQ')).toHaveLength(0)
     expect(screen.queryAllByText('Mission').length).toBeGreaterThan(0)
   })
 
-  it('Footer drops Programs and FAQ on a charity site even with the flags on', () => {
+  it('Footer drops Ways to Give and FAQ on a charity site even with the flags on', () => {
     asCharitySite()
     siteConfig.sections.showPrograms = true
     render(<Footer />)
-    expect(screen.queryAllByText('Programs')).toHaveLength(0)
+    expect(screen.queryAllByText('Ways to Give')).toHaveLength(0)
     expect(screen.queryAllByText('FAQ')).toHaveLength(0)
   })
 
-  it('Footer keeps Programs and FAQ on the supporting organization site', () => {
+  it('Footer keeps Ways to Give and FAQ on the supporting organization site', () => {
     asSupporterSite()
     siteConfig.sections.showPrograms = true
     render(<Footer />)
-    expect(screen.queryAllByText('Programs').length).toBeGreaterThan(0)
+    expect(screen.queryAllByText('Ways to Give').length).toBeGreaterThan(0)
     expect(screen.queryAllByText('FAQ').length).toBeGreaterThan(0)
   })
 
-  it('Footer drops Team, Programs, and Events links when hidden', () => {
+  it('Footer drops Team, Ways to Give, and Events links when hidden', () => {
     // Nothing pending: a pending team keeps its section (and link) visible.
     asCharitySite()
     siteConfig.sections.showPrograms = false
@@ -101,7 +103,8 @@ describe('nav links respect section visibility', () => {
     process.env.EVENTS_SOURCES_CONFIGURED = 'true'
     render(<Footer />)
     expect(screen.queryAllByText('Team')).toHaveLength(0)
-    expect(screen.queryAllByText('Programs')).toHaveLength(0)
+    expect(screen.queryAllByText('Ways to Give')).toHaveLength(0)
+    expect(screen.queryAllByText('Impact')).toHaveLength(0)
     expect(screen.queryAllByText('Events')).toHaveLength(0)
   })
 

@@ -385,7 +385,7 @@ Rationale:
 #### Typography
 
 - **Section Heading:**
-  - Font: Faustina (consistent with "Our Programs", etc.)
+  - Font: Faustina (consistent with "Ways to Give", etc.)
   - Size: `text-[40px] lg:text-[48px]`
   - Weight: `font-[400]`
   - Alignment: `text-center`

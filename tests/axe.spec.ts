@@ -33,7 +33,7 @@ test.describe('axe-core homepage guardrail', () => {
     // DOM and for the footer — the last major landmark — to render, which
     // means the page has hydrated and is ready for an a11y scan.
     await page.waitForLoadState('domcontentloaded')
-    await page.locator('footer').waitFor({ state: 'visible' })
+    await page.getByRole('contentinfo').waitFor({ state: 'visible' })
 
     const results = await new AxeBuilder({ page })
       .include('body')
@@ -91,7 +91,7 @@ test.describe('heading order on static pages', () => {
       const response = await page.goto(path)
       expect(response?.status()).toBe(200)
       await page.waitForLoadState('domcontentloaded')
-      await page.locator('footer').waitFor({ state: 'visible' })
+      await page.getByRole('contentinfo').waitFor({ state: 'visible' })
 
       // On the page it names, not a fallback: the URL stayed put and the one
       // <h1> is that page's title.

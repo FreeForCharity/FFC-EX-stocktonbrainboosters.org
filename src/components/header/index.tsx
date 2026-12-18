@@ -12,6 +12,7 @@ import { siteConfig } from '@/lib/site.config'
 import {
   faqSectionVisible,
   anyProgramsSectionVisible,
+  impactsSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import { useScrolledPast } from '@/hooks/useScrolledPast'
@@ -32,7 +33,8 @@ const SCROLL_OFFSET = 100
 const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Home', path: '/#hero' },
   { label: 'Mission', path: '/#mission' },
-  { label: 'Programs', path: '/#programs' },
+  { label: 'Ways to Give', path: '/#programs' },
+  { label: 'Impact', path: '/#impacts' },
   { label: 'Volunteer', path: '/#volunteer' },
   { label: 'Donate', path: '/#donate' },
   { label: 'FAQ', path: '/#faq' },
@@ -59,6 +61,7 @@ const Header: React.FC = () => {
   // uses the stable module-level SCROLL_SPY_SECTIONS instead.
   const menuItems: MenuItem[] = ALL_MENU_ITEMS.filter((item) => {
     if (item.path === '/#programs') return anyProgramsSectionVisible()
+    if (item.path === '/#impacts') return impactsSectionVisible()
     if (item.path === '/#faq') return faqSectionVisible()
     if (item.path === '/#team') return teamSectionVisible()
     return true
@@ -104,10 +107,10 @@ const Header: React.FC = () => {
               >
                 <Link href="/" onClick={handleLinkClick} className="block">
                   <Image
-                    src={assetPath('/Images/StocktonBrainBoostersLogoSmall.jpg')}
+                    src={assetPath('/Images/BrainBoostersLogoText.jpg')}
                     alt={siteConfig.name}
-                    width={256}
-                    height={218}
+                    width={331}
+                    height={89}
                     priority
                     className={`w-auto max-w-none object-contain transition-all duration-300 ${
                       isScrolled ? 'h-10' : 'h-15'

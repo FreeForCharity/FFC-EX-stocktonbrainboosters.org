@@ -350,7 +350,7 @@ The site is live and fully functional with the following features:
 
 ## Overview
 
-This is a single-page website whose components (under `src/components/`) are organized into multiple sections that showcase Free For Charity's programs, services, and resources. The homepage is composed of scrollable sections (Hero, Mission, Programs, Team, FAQ, etc.), with 6 additional policy pages for legal content.
+This is a single-page website whose components (under `src/components/`) are organized into multiple sections that showcase Free For Charity's programs, services, and resources. The homepage is composed of scrollable sections (Hero, Mission, Ways to Give, Team, FAQ, etc.), with 6 additional policy pages for legal content.
 
 ### Site Structure
 
@@ -368,7 +368,7 @@ The main page (`/`) is a single-page application composed of scrollable sections
 - Events
 - Support/Donate section
 - Endowment Fund features
-- Programs overview
+- Ways to Give overview
 - Frequently Asked Questions
 - Team section
 

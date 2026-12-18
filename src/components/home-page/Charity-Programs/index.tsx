@@ -14,7 +14,7 @@ const CharityPrograms = () => {
           id="charity-programs-heading"
           className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[100%] tracking-[0] text-center mb-[50px] faustina-font"
         >
-          Our Programs
+          Ways to Give
         </h2>
         <ul className="grid gap-8 md:grid-cols-3">
           {configuredPrograms.map((program) => (

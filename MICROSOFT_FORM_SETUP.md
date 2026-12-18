@@ -49,7 +49,7 @@ Microsoft Forms supports two URL formats:
 
 The following components now use the new `ApplicationFormButton`:
 
-1. **Home Page - Our Programs Section**
+1. **Home Page - Ways to Give Section**
    - File: `src/components/home-page/Our-Programs/index.tsx`
    - Location: After the program descriptions, in the "Ready to Get Started Now?" section
 
@@ -67,7 +67,7 @@ The following components now use the new `ApplicationFormButton`:
 After updating the URL, test the popup by:
 
 1. Running `pnpm run dev`
-2. Navigate to the Programs section on the homepage
+2. Navigate to the Ways to Give section on the homepage
 3. Click "Apply to Become a Supported Charity"
 4. Verify the Microsoft Form loads in the popup
 5. Test closing the popup with the X button and by clicking outside

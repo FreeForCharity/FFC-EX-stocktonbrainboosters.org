@@ -30,11 +30,17 @@ describe('Hero', () => {
     expect(container.querySelector('#hero')).not.toBeNull()
   })
 
-  it("keeps the supporting organization's strapline and Programs link on its own site", () => {
+  it('constrains the banner to the centered hero container width', () => {
+    const { container } = render(<Hero />)
+    const banner = container.querySelector('img[src*="StocktonBrainBoostersBanner.jpg"]')
+    expect(banner?.parentElement).toHaveClass('max-w-[1280px]')
+  })
+
+  it("keeps the supporting organization's strapline and Ways to Give link on its own site", () => {
     asSupporterSite()
     render(<Hero />)
     expect(screen.getByText(/Connecting Students, Professionals/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Our Programs' })).toHaveAttribute('href', '#programs')
+    expect(screen.getByRole('link', { name: 'Ways to Give' })).toHaveAttribute('href', '#programs')
   })
 
   it("welcomes visitors to a charity's own site in the charity's own words", () => {
@@ -45,6 +51,6 @@ describe('Hero', () => {
     expect(container.textContent).not.toMatch(/Free For Charity|Connecting Students/)
     // The Programs section does not render on a charity site, so neither may
     // the button that scrolls to it.
-    expect(screen.queryByRole('link', { name: 'Our Programs' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Ways to Give' })).toBeNull()
   })
 })

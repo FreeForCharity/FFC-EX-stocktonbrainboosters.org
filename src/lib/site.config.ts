@@ -254,16 +254,16 @@ export type SiteConfig = {
 export const siteConfig: SiteConfig = {
   name: 'Stockton Brain Boosters',
   tagline:
-    'Helping Stockton students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
+    'Supporting opportunities for students to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
   mission:
-    "Stockton Brain Boosters' mission is to support social enrichment programs at Stockton Schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.",
+    'Our mission is to support social enrichment programs at Stockton, Missouri schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
   // Empty = a charity's Donate / Volunteer sections email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'Stockton Brain Boosters accomplishes its mission through fundraising, donations, sponsorships, educational activities, and student enrichment initiatives.',
+    'Our mission is to support social enrichment programs at Stockton, Missouri schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
   shortDescription:
-    'Stockton Brain Boosters supports student enrichment programs in Stockton, MO through fundraising, donations, sponsorships.',
+    'Supporting opportunities for students to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
   // Bare origin only (drift-check enforced). The template deploys to the
   // GitHub Pages default URL; the /FFC-IN-FFC_Single_Page_Template subpath
   // comes from NEXT_PUBLIC_BASE_PATH, which siteUrl() folds in at build time.
