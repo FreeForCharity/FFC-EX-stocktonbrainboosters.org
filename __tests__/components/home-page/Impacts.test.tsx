@@ -8,6 +8,9 @@ const mockImpacts = [
   { date: '2026-12-10', title: 'Second update', description: 'Second post body' },
   { date: '2026-12-07', title: 'Third update', description: 'Third post body' },
   { date: '2026-12-04', title: 'Older update', description: 'Older post body' },
+  { date: '2026-12-03', title: 'Older second update', description: 'Older second post body' },
+  { date: '2026-12-02', title: 'Older third update', description: 'Older third post body' },
+  { date: '2026-12-01', title: 'Beyond prior updates', description: 'Beyond prior post body' },
 ]
 
 jest.mock('@/data/impacts', () => ({
@@ -32,9 +35,13 @@ describe('Impacts', () => {
 
     expect(screen.getByRole('heading', { name: 'Prior Updates' })).toBeInTheDocument()
     expect(archiveItems.map((item) => item.querySelector('h4')?.textContent)).toEqual(
-      expectedTitles.slice(3)
+      expectedTitles.slice(3, 6)
     )
     expect(articleTitles).toEqual(expectedTitles.slice(0, 3))
+    expect(screen.getByRole('link', { name: 'View all impact updates' })).toHaveAttribute(
+      'href',
+      '/impact-list'
+    )
     expect(document.getElementById('impacts')).toBeInTheDocument()
   })
 
@@ -43,11 +50,14 @@ describe('Impacts', () => {
 
     const archiveItems = screen.getAllByRole('listitem')
 
-    expect(archiveItems).toHaveLength(1)
-    const prior = archiveItems[0].querySelector('details')
-    expect(prior).not.toBeNull()
-    expect(prior).not.toHaveAttribute('open')
-    expect(within(archiveItems[0]).getByText('Older post body')).toBeInTheDocument()
+    expect(archiveItems).toHaveLength(3)
+    archiveItems.forEach((item, index) => {
+      const prior = item.querySelector('details')
+      expect(prior).not.toBeNull()
+      expect(prior).not.toHaveAttribute('open')
+      expect(within(item).getByText(mockImpacts[index + 3].description)).toBeInTheDocument()
+    })
+    expect(screen.queryByText('Beyond prior post body')).not.toBeInTheDocument()
   })
 
   it('renders each recent impact collapsed by default', () => {
