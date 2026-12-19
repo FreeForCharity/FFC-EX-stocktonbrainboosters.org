@@ -106,7 +106,7 @@ test.describe('Header scroll behaviour', () => {
       .getByRole('link', { name: 'Donate', exact: true })
     await footerDonate.click()
     await expect(page).toHaveURL(/\/#donate$/)
-    await expect.poll(() => targetTop('donate')).toBeLessThan(150)
+    await expect.poll(async () => Math.abs((await targetTop('donate')) - 100)).toBeLessThan(50)
   })
 
   test('marks no menu link current on a policy page', async ({ page }) => {
