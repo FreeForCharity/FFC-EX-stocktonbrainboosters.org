@@ -3,6 +3,7 @@
 import React from 'react'
 import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { FiMail, FiPhone, FiMapPin, FiArrowRight, FiLink2 } from 'react-icons/fi'
 import { FaFacebookF, FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
@@ -18,6 +19,7 @@ import {
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import PendingNote from '@/components/ui/PendingNote'
+import { scrollToHashTarget } from '@/lib/scrollToHashTarget'
 
 // Footer-standard placeholder styling on the black footer background.
 const PENDING_NOTE_CLASS = 'text-[0.9375rem] text-gray-300'
@@ -36,6 +38,7 @@ const socialIconByLabel: Record<string, IconType> = {
 }
 
 const Footer: React.FC = () => {
+  const pathname = usePathname()
   const phone = publishedPhone()
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
   const manageHref = manageThisSiteHref()
@@ -166,6 +169,19 @@ const Footer: React.FC = () => {
                       href={link.href}
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noopener noreferrer' : undefined}
+                      scroll={pathname !== '/' || !link.href.includes('#')}
+                      onClick={(event) => {
+                        if (
+                          event.button === 0 &&
+                          !event.metaKey &&
+                          !event.ctrlKey &&
+                          !event.shiftKey &&
+                          !event.altKey &&
+                          link.href.includes('#')
+                        ) {
+                          scrollToHashTarget(event.currentTarget.href)
+                        }
+                      }}
                       className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500]"
                     >
                       {link.name}
