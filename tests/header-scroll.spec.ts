@@ -85,6 +85,30 @@ test.describe('Header scroll behaviour', () => {
     )
   })
 
+  test('scrolls to hash targets from the header and footer', async ({ page }) => {
+    const targetTop = (id: string) =>
+      page.evaluate((sectionId) => {
+        const target = document.getElementById(sectionId)
+        if (!target) throw new Error(`#${sectionId} missing`)
+        return target.getBoundingClientRect().top
+      }, id)
+
+    const headerDonate = page
+      .getByRole('navigation', { name: 'Primary navigation' })
+      .getByRole('link', { name: 'Donate', exact: true })
+    await headerDonate.click()
+    await expect(page).toHaveURL(/\/#donate$/)
+    await expect.poll(() => targetTop('donate')).toBeLessThan(150)
+
+    await page.evaluate(() => window.scrollTo(0, 0))
+    const footerDonate = page
+      .getByRole('navigation', { name: 'Quick links' })
+      .getByRole('link', { name: 'Donate', exact: true })
+    await footerDonate.click()
+    await expect(page).toHaveURL(/\/#donate$/)
+    await expect.poll(async () => Math.abs((await targetTop('donate')) - 100)).toBeLessThan(50)
+  })
+
   test('marks no menu link current on a policy page', async ({ page }) => {
     await page.goto('/privacy-policy/')
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })

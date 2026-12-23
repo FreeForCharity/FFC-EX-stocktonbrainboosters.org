@@ -17,6 +17,7 @@ import {
 } from '@/lib/section-visibility'
 import { useScrolledPast } from '@/hooks/useScrolledPast'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
+import { scrollToHashTarget } from '@/lib/scrollToHashTarget'
 
 interface MenuItem {
   label: string
@@ -68,8 +69,17 @@ const Header: React.FC = () => {
   })
 
   const handleSearchToggle = () => setIsSearchOpen(!isSearchOpen)
-  const handleLinkClick = () => {
+  const handleLinkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     setIsMobileMenuOpen(false)
+    if (
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      scrollToHashTarget(event.currentTarget.href)
+    }
   }
 
   const isActive = (path: string) => {
@@ -136,6 +146,7 @@ const Header: React.FC = () => {
                             // Guidance: ui-components/scrollspy).
                             aria-current={isActive(item.path) ? 'true' : undefined}
                             href={item.path}
+                            scroll={pathname !== '/'}
                             onClick={handleLinkClick}
                             className={`flex items-center px-3 py-2 text-[0.875rem] transition-colors duration-200 ${
                               isActive(item.path)
@@ -215,6 +226,7 @@ const Header: React.FC = () => {
                     <Link
                       aria-current={isActive(item.path) ? 'true' : undefined}
                       href={item.path}
+                      scroll={pathname !== '/'}
                       onClick={handleLinkClick}
                       className={`block px-4 py-2 rounded-lg text-sm font-[600] ${
                         isActive(item.path)
