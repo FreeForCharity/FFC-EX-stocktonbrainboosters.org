@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import { PENDING_TEXT } from '@/lib/site.config'
 import { asCharitySite, CHARITY, restoreSiteConfig } from '../../helpers/site-identity'
 
-const mockImpacts = [
+const mockAnnouncements = [
   { date: '2026-12-13', title: 'Newest update', description: 'Newest post body' },
   { date: '2026-12-10', title: 'Second update', description: 'Second post body' },
   { date: '2026-12-07', title: 'Third update', description: 'Third post body' },
@@ -13,40 +13,40 @@ const mockImpacts = [
   { date: '2026-12-01', title: 'Beyond prior updates', description: 'Beyond prior post body' },
 ]
 
-jest.mock('@/data/impacts', () => ({
-  get impacts() {
-    return mockImpacts
+jest.mock('@/data/announcements', () => ({
+  get announcements() {
+    return mockAnnouncements
   },
 }))
 
-import Impacts from '../../../src/components/home-page/Impacts'
+import Announcements from '../../../src/components/home-page/Announcements'
 
-describe('Impacts', () => {
+describe('Announcements', () => {
   afterEach(restoreSiteConfig)
 
   it('shows only prior posts in the archive and the three most recent posts separately', () => {
-    render(<Impacts />)
+    render(<Announcements />)
 
     const archiveItems = screen.getAllByRole('listitem')
     const articleTitles = screen.getAllByRole('article').map((article) => {
       return within(article).getByRole('heading', { level: 4 }).textContent
     })
-    const expectedTitles = mockImpacts.map((impact) => impact.title)
+    const expectedTitles = mockAnnouncements.map((announcement) => announcement.title)
 
     expect(screen.getByRole('heading', { name: 'Prior Updates' })).toBeInTheDocument()
     expect(archiveItems.map((item) => item.querySelector('h4')?.textContent)).toEqual(
       expectedTitles.slice(3, 6)
     )
     expect(articleTitles).toEqual(expectedTitles.slice(0, 3))
-    expect(screen.getByRole('link', { name: 'View all impact updates' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'View all announcements' })).toHaveAttribute(
       'href',
-      '/impact-list'
+      '/announcements'
     )
-    expect(document.getElementById('impacts')).toBeInTheDocument()
+    expect(document.getElementById('announcements')).toBeInTheDocument()
   })
 
   it('lets readers open prior posts from the archive', () => {
-    render(<Impacts />)
+    render(<Announcements />)
 
     const archiveItems = screen.getAllByRole('listitem')
 
@@ -55,13 +55,13 @@ describe('Impacts', () => {
       const prior = item.querySelector('details')
       expect(prior).not.toBeNull()
       expect(prior).not.toHaveAttribute('open')
-      expect(within(item).getByText(mockImpacts[index + 3].description)).toBeInTheDocument()
+      expect(within(item).getByText(mockAnnouncements[index + 3].description)).toBeInTheDocument()
     })
     expect(screen.queryByText('Beyond prior post body')).not.toBeInTheDocument()
   })
 
-  it('renders each recent impact collapsed by default', () => {
-    render(<Impacts />)
+  it('renders each recent announcement collapsed by default', () => {
+    render(<Announcements />)
 
     const articles = screen.getAllByRole('article')
 
@@ -71,9 +71,9 @@ describe('Impacts', () => {
     })
   })
 
-  it('shows donation and clickable contact details after each recent impact', () => {
+  it('shows donation and clickable contact details after each recent announcement', () => {
     asCharitySite()
-    render(<Impacts />)
+    render(<Announcements />)
 
     const articles = screen.getAllByRole('article')
 
@@ -101,7 +101,7 @@ describe('Impacts', () => {
       phone: { display: '', tel: '' },
       pending: ['email', 'phone'],
     })
-    const { container } = render(<Impacts />)
+    const { container } = render(<Announcements />)
 
     expect(within(container).getAllByText(PENDING_TEXT)).toHaveLength(6)
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
@@ -111,7 +111,7 @@ describe('Impacts', () => {
 
   it('omits empty, unpublished contact details when they are not pending', () => {
     asCharitySite({ contactEmail: '', phone: { display: '', tel: '' } })
-    const { container } = render(<Impacts />)
+    const { container } = render(<Announcements />)
 
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
     expect(container.querySelector('a[href^="tel:"]')).toBeNull()

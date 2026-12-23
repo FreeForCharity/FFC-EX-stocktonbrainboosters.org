@@ -1,7 +1,7 @@
 import React from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 
-const mockImpacts = [
+const mockAnnouncements = [
   {
     date: '2026-12-17',
     postOrder: 1,
@@ -46,20 +46,20 @@ const mockImpacts = [
   },
 ]
 
-jest.mock('@/data/impacts', () => ({
-  get impacts() {
-    return mockImpacts
+jest.mock('@/data/announcements', () => ({
+  get announcements() {
+    return mockAnnouncements
   },
 }))
 
-import ImpactArchive from '@/components/impact-archive'
+import AnnouncementArchive from '@/components/announcement-archive'
 
-describe('ImpactArchive', () => {
+describe('AnnouncementArchive', () => {
   it('groups all posts by month with both month and post disclosures collapsed by default', () => {
-    const { container } = render(<ImpactArchive />)
+    const { container } = render(<AnnouncementArchive />)
 
     expect(
-      screen.getByRole('heading', { name: 'Impact Post Archive', level: 1 })
+      screen.getByRole('heading', { name: 'Announcement Archive', level: 1 })
     ).toBeInTheDocument()
 
     const december = screen.getByText('December 2026').closest('details')
@@ -78,7 +78,7 @@ describe('ImpactArchive', () => {
   })
 
   it('opens a month without opening its individual posts', () => {
-    const { container } = render(<ImpactArchive />)
+    const { container } = render(<AnnouncementArchive />)
     const december = screen.getByText('December 2026').closest('details')
 
     fireEvent.click(screen.getByText('December 2026'))

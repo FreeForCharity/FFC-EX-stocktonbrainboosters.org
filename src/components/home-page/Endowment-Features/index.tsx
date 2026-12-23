@@ -24,8 +24,8 @@ const Home: React.FC = () => {
               text={`The Endowment ensures that only the investment gains are used, providing a sustainable funding source for the ${supporter} Domain Program.`}
             />
             <SustainableFundingCard
-              imageUrl={assetPath('/Svgs/Long-Term-Impact.svg')}
-              title="Long-Term Impact"
+              imageUrl={assetPath('/Svgs/Long-Term-Announcements.svg')}
+              title="Long-Term Announcements"
               text="By supporting the Endowment, you contribute to a lasting legacy that will continuously support charities in need of digital resources."
             />
             <SustainableFundingCard

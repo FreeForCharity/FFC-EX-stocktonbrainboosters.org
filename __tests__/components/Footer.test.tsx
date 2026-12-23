@@ -25,12 +25,12 @@ describe('Footer component', () => {
     expect(screen.getByText('Quick Links')).toBeInTheDocument()
   })
 
-  it('should link to the Impact section from Quick Links', () => {
+  it('should link to the Announcements section from Quick Links', () => {
     render(<Footer />)
     const quickLinks = screen.getByRole('navigation', { name: 'Quick links' })
-    expect(within(quickLinks).getByRole('link', { name: 'Impact' })).toHaveAttribute(
+    expect(within(quickLinks).getByRole('link', { name: 'Announcements' })).toHaveAttribute(
       'href',
-      '/#impacts'
+      '/#announcements'
     )
   })
 

@@ -1,16 +1,16 @@
 import React from 'react'
 import Image from 'next/image'
-import type { Impact } from '@/data/impacts'
+import type { Announcement } from '@/data/announcements'
 import { assetPath } from '@/lib/assetPath'
 import { isPending, mailtoHref, publishedPhone, siteConfig } from '@/lib/site.config'
 import PendingNote from '@/components/ui/PendingNote'
 
-type ImpactCardProps = {
-  impact: Impact
+type AnnouncementCardProps = {
+  announcement: Announcement
   titleLevel: 2 | 4
 }
 
-const formatImpactDate = (date: string) =>
+const formatAnnouncementDate = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
@@ -18,7 +18,7 @@ const formatImpactDate = (date: string) =>
     timeZone: 'UTC',
   })
 
-const ImpactCard = ({ impact, titleLevel }: ImpactCardProps) => {
+const AnnouncementCard = ({ announcement, titleLevel }: AnnouncementCardProps) => {
   const Title = titleLevel === 2 ? 'h2' : 'h4'
   const email = siteConfig.contactEmail.trim()
   const phone = publishedPhone()
@@ -29,10 +29,12 @@ const ImpactCard = ({ impact, titleLevel }: ImpactCardProps) => {
     <article className="rounded-lg border border-[#D20B39]/30 bg-white p-6 shadow-sm sm:p-8">
       <details className="group">
         <summary className="relative cursor-pointer list-none pr-10 [&::-webkit-details-marker]:hidden">
-          <time dateTime={impact.date} className="mb-2 block text-sm text-gray-600 lato-font">
-            {formatImpactDate(impact.date)}
+          <time dateTime={announcement.date} className="mb-2 block text-sm text-gray-600 lato-font">
+            {formatAnnouncementDate(announcement.date)}
           </time>
-          <Title className="text-[1.375rem] font-bold leading-snug lato-font">{impact.title}</Title>
+          <Title className="text-[1.375rem] font-bold leading-snug lato-font">
+            {announcement.title}
+          </Title>
           <span
             className="absolute right-0 top-1 flex h-6 w-6 items-center justify-center"
             aria-hidden="true"
@@ -55,7 +57,7 @@ const ImpactCard = ({ impact, titleLevel }: ImpactCardProps) => {
         </summary>
         <div className="mt-4">
           <p className="whitespace-pre-line text-[1.0625rem] leading-[150%] lato-font">
-            {impact.description}
+            {announcement.description}
           </p>
           <footer className="mt-5 border-t border-gray-200 pt-4 text-[1rem] leading-[150%] lato-font">
             <p>To donate or get involved:</p>
@@ -101,4 +103,4 @@ const ImpactCard = ({ impact, titleLevel }: ImpactCardProps) => {
   )
 }
 
-export default ImpactCard
+export default AnnouncementCard

@@ -15,7 +15,7 @@ import { eventsSectionVisible } from '@/lib/events/visibility'
 import {
   faqSectionVisible,
   anyProgramsSectionVisible,
-  impactsSectionVisible,
+  announcementsSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import PendingNote from '@/components/ui/PendingNote'
@@ -149,7 +149,9 @@ const Footer: React.FC = () => {
                 ...(anyProgramsSectionVisible()
                   ? [{ name: 'Ways to Give', href: '/#programs' }]
                   : []),
-                ...(impactsSectionVisible() ? [{ name: 'Impact', href: '/#impacts' }] : []),
+                ...(announcementsSectionVisible()
+                  ? [{ name: 'Announcements', href: '/#announcements' }]
+                  : []),
                 ...(showEventsLink ? [{ name: 'Events', href: '/#events' }] : []),
                 // The sections behind these anchors always render; a pending
                 // donation / volunteer URL also shows its placeholder here.
