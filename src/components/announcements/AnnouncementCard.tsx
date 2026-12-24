@@ -7,7 +7,7 @@ import PendingNote from '@/components/ui/PendingNote'
 
 type AnnouncementCardProps = {
   announcement: Announcement
-  titleLevel: 2 | 4
+  titleLevel: 2 | 3 | 4
 }
 
 const formatAnnouncementDate = (date: string) =>
@@ -19,7 +19,7 @@ const formatAnnouncementDate = (date: string) =>
   })
 
 const AnnouncementCard = ({ announcement, titleLevel }: AnnouncementCardProps) => {
-  const Title = titleLevel === 2 ? 'h2' : 'h4'
+  const Title = titleLevel === 2 ? 'h2' : titleLevel === 3 ? 'h3' : 'h4'
   const email = siteConfig.contactEmail.trim()
   const phone = publishedPhone()
   const emailPending = isPending('email')

@@ -24,40 +24,27 @@ import Announcements from '../../../src/components/home-page/Announcements'
 describe('Announcements', () => {
   afterEach(restoreSiteConfig)
 
-  it('shows only prior posts in the archive and the three most recent posts separately', () => {
+  it('shows only the three most recent posts', () => {
     render(<Announcements />)
 
-    const archiveItems = screen.getAllByRole('listitem')
+    expect(
+      screen.getByRole('heading', { name: 'Recent Facebook Posts', level: 2 })
+    ).toBeInTheDocument()
+
     const articleTitles = screen.getAllByRole('article').map((article) => {
-      return within(article).getByRole('heading', { level: 4 }).textContent
+      return within(article).getByRole('heading', { level: 3 }).textContent
     })
     const expectedTitles = mockAnnouncements.map((announcement) => announcement.title)
 
-    expect(screen.getByRole('heading', { name: 'Prior Updates' })).toBeInTheDocument()
-    expect(archiveItems.map((item) => item.querySelector('h4')?.textContent)).toEqual(
-      expectedTitles.slice(3, 6)
-    )
     expect(articleTitles).toEqual(expectedTitles.slice(0, 3))
-    expect(screen.getByRole('link', { name: 'View all announcements' })).toHaveAttribute(
-      'href',
-      '/announcements'
-    )
+    expect(
+      screen.getByRole('link', {
+        name: 'Follow Stockton Brain Boosters on Facebook (opens in new tab)',
+      })
+    ).toHaveAttribute('href', 'https://www.facebook.com/StocktonBrainBoosters/')
+    expect(screen.queryByText('Prior Updates')).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'View all announcements' })).not.toBeInTheDocument()
     expect(document.getElementById('announcements')).toBeInTheDocument()
-  })
-
-  it('lets readers open prior posts from the archive', () => {
-    render(<Announcements />)
-
-    const archiveItems = screen.getAllByRole('listitem')
-
-    expect(archiveItems).toHaveLength(3)
-    archiveItems.forEach((item, index) => {
-      const prior = item.querySelector('details')
-      expect(prior).not.toBeNull()
-      expect(prior).not.toHaveAttribute('open')
-      expect(within(item).getByText(mockAnnouncements[index + 3].description)).toBeInTheDocument()
-    })
-    expect(screen.queryByText('Beyond prior post body')).not.toBeInTheDocument()
   })
 
   it('renders each recent announcement collapsed by default', () => {
