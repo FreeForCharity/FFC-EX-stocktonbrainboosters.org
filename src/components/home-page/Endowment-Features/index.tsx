@@ -25,7 +25,7 @@ const Home: React.FC = () => {
             />
             <SustainableFundingCard
               imageUrl={assetPath('/Svgs/Long-Term-Announcements.svg')}
-              title="Long-Term Announcements"
+              title="Long-Term Impact"
               text="By supporting the Endowment, you contribute to a lasting legacy that will continuously support charities in need of digital resources."
             />
             <SustainableFundingCard
