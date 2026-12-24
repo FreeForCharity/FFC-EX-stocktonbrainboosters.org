@@ -3,7 +3,7 @@ import { configuredTeam } from '@/data/team'
 import { results } from '@/data/results'
 import { configuredTestimonials, type Testimonial } from '@/data/testimonials'
 import { configuredPrograms } from '@/data/programs'
-import { impacts } from '@/data/impacts'
+import { announcements } from '@/data/announcements'
 
 /**
  * Self-hide predicates for the home-page sections whose copy is about the
@@ -75,9 +75,9 @@ export function charityProgramsSectionVisible(): boolean {
   return configuredPrograms.length > 0 && !programsSectionVisible()
 }
 
-/** The Impact section and its #impacts nav link. */
-export function impactsSectionVisible(): boolean {
-  return impacts.length > 0
+/** The Announcements section and its #announcements nav link. */
+export function announcementsSectionVisible(): boolean {
+  return announcements.length > 0
 }
 
 /** Any programs section, for the #programs nav links. */

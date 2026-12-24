@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test'
 
-test('recent impact cards start collapsed and toggle their details', async ({ page }) => {
+test('recent announcement cards start collapsed and toggle their details', async ({ page }) => {
   await page.goto('/')
 
-  const disclosure = page.locator('#impacts article details').first()
+  const disclosure = page.locator('#announcements article details').first()
   const summary = disclosure.locator('summary')
   const content = disclosure.locator('summary + div')
   const downArrow = summary.locator('img[src$="/Svgs/down-arrow.svg"]')

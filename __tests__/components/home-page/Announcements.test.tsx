@@ -3,56 +3,52 @@ import { render, screen, within } from '@testing-library/react'
 import { PENDING_TEXT } from '@/lib/site.config'
 import { asCharitySite, CHARITY, restoreSiteConfig } from '../../helpers/site-identity'
 
-const mockImpacts = [
+const mockAnnouncements = [
   { date: '2026-12-13', title: 'Newest update', description: 'Newest post body' },
   { date: '2026-12-10', title: 'Second update', description: 'Second post body' },
   { date: '2026-12-07', title: 'Third update', description: 'Third post body' },
   { date: '2026-12-04', title: 'Older update', description: 'Older post body' },
+  { date: '2026-12-03', title: 'Older second update', description: 'Older second post body' },
+  { date: '2026-12-02', title: 'Older third update', description: 'Older third post body' },
+  { date: '2026-12-01', title: 'Beyond prior updates', description: 'Beyond prior post body' },
 ]
 
-jest.mock('@/data/impacts', () => ({
-  get impacts() {
-    return mockImpacts
+jest.mock('@/data/announcements', () => ({
+  get announcements() {
+    return mockAnnouncements
   },
 }))
 
-import Impacts from '../../../src/components/home-page/Impacts'
+import Announcements from '../../../src/components/home-page/Announcements'
 
-describe('Impacts', () => {
+describe('Announcements', () => {
   afterEach(restoreSiteConfig)
 
-  it('shows all archive entries but only the three most recent posts', () => {
-    render(<Impacts />)
+  it('shows only the three most recent posts', () => {
+    render(<Announcements />)
 
-    const archiveItems = screen.getAllByRole('listitem')
+    expect(
+      screen.getByRole('heading', { name: 'Recent Facebook Posts', level: 2 })
+    ).toBeInTheDocument()
+
     const articleTitles = screen.getAllByRole('article').map((article) => {
-      return within(article).getByRole('heading', { level: 4 }).textContent
+      return within(article).getByRole('heading', { level: 3 }).textContent
     })
-    const expectedTitles = mockImpacts.map((impact) => impact.title)
+    const expectedTitles = mockAnnouncements.map((announcement) => announcement.title)
 
-    expect(archiveItems.map((item) => item.querySelector('h4')?.textContent)).toEqual(
-      expectedTitles
-    )
     expect(articleTitles).toEqual(expectedTitles.slice(0, 3))
-    expect(document.getElementById('impacts')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', {
+        name: 'Follow Stockton Brain Boosters on Facebook (opens in new tab)',
+      })
+    ).toHaveAttribute('href', 'https://www.facebook.com/StocktonBrainBoosters/')
+    expect(screen.queryByText('Prior Updates')).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'View all announcements' })).not.toBeInTheDocument()
+    expect(document.getElementById('announcements')).toBeInTheDocument()
   })
 
-  it('lets readers open posts older than the three recent ones from the archive', () => {
-    render(<Impacts />)
-
-    const archiveItems = screen.getAllByRole('listitem')
-
-    archiveItems.slice(0, 3).forEach((item) => {
-      expect(item.querySelector('details')).toBeNull()
-    })
-    const older = archiveItems[3].querySelector('details')
-    expect(older).not.toBeNull()
-    expect(older).not.toHaveAttribute('open')
-    expect(within(archiveItems[3]).getByText('Older post body')).toBeInTheDocument()
-  })
-
-  it('renders each recent impact collapsed by default', () => {
-    render(<Impacts />)
+  it('renders each recent announcement collapsed by default', () => {
+    render(<Announcements />)
 
     const articles = screen.getAllByRole('article')
 
@@ -62,9 +58,9 @@ describe('Impacts', () => {
     })
   })
 
-  it('shows donation and clickable contact details after each recent impact', () => {
+  it('shows donation and clickable contact details after each recent announcement', () => {
     asCharitySite()
-    render(<Impacts />)
+    render(<Announcements />)
 
     const articles = screen.getAllByRole('article')
 
@@ -92,7 +88,7 @@ describe('Impacts', () => {
       phone: { display: '', tel: '' },
       pending: ['email', 'phone'],
     })
-    const { container } = render(<Impacts />)
+    const { container } = render(<Announcements />)
 
     expect(within(container).getAllByText(PENDING_TEXT)).toHaveLength(6)
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
@@ -102,7 +98,7 @@ describe('Impacts', () => {
 
   it('omits empty, unpublished contact details when they are not pending', () => {
     asCharitySite({ contactEmail: '', phone: { display: '', tel: '' } })
-    const { container } = render(<Impacts />)
+    const { container } = render(<Announcements />)
 
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
     expect(container.querySelector('a[href^="tel:"]')).toBeNull()

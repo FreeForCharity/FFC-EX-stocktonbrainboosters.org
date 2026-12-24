@@ -12,7 +12,7 @@ import { siteConfig } from '@/lib/site.config'
 import {
   faqSectionVisible,
   anyProgramsSectionVisible,
-  impactsSectionVisible,
+  announcementsSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import { useScrolledPast } from '@/hooks/useScrolledPast'
@@ -35,7 +35,7 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Home', path: '/#hero' },
   { label: 'Mission', path: '/#mission' },
   { label: 'Ways to Give', path: '/#programs' },
-  { label: 'Impact', path: '/#impacts' },
+  { label: 'Announcements', path: '/#announcements' },
   { label: 'Volunteer', path: '/#volunteer' },
   { label: 'Donate', path: '/#donate' },
   { label: 'FAQ', path: '/#faq' },
@@ -62,7 +62,7 @@ const Header: React.FC = () => {
   // uses the stable module-level SCROLL_SPY_SECTIONS instead.
   const menuItems: MenuItem[] = ALL_MENU_ITEMS.filter((item) => {
     if (item.path === '/#programs') return anyProgramsSectionVisible()
-    if (item.path === '/#impacts') return impactsSectionVisible()
+    if (item.path === '/#announcements') return announcementsSectionVisible()
     if (item.path === '/#faq') return faqSectionVisible()
     if (item.path === '/#team') return teamSectionVisible()
     return true
