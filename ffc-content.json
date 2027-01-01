@@ -20,11 +20,11 @@
       "linkedin: https://www.linkedin.com/company/stockton-brain-boosters/"
     ],
     "mission": "Stockton Brain Boosters' mission is to support social enrichment programs at Stockton Schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.",
-    "donationUrl": "",
+    "donationUrl": "https://www.zeffy.com/en-US/donation-form/fd612afb-2973-43d9-90c4-d9be3049fa8a",
     "volunteerUrl": ""
   },
   "leadership": [],
   "generatedUtc": "2026-12-09T01:12:33.7407862Z",
-  "pendingFields": ["donationUrl", "volunteerUrl", "guidestar", "team"],
+  "pendingFields": ["volunteerUrl", "guidestar", "team"],
   "pendingRendered": true
 }

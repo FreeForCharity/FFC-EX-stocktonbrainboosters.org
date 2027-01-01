@@ -153,9 +153,8 @@ const Footer: React.FC = () => {
                   ? [{ name: 'Announcements', href: '/#announcements' }]
                   : []),
                 ...(showEventsLink ? [{ name: 'Events', href: '/#events' }] : []),
-                // The sections behind these anchors always render; a pending
-                // donation / volunteer URL also shows its placeholder here.
-                { name: 'Donate', href: '/#donate', pending: isPending('donationUrl') },
+                // The section behind this anchor always renders; a pending
+                // volunteer URL also shows its placeholder here.
                 { name: 'Volunteer', href: '/#volunteer', pending: isPending('volunteerUrl') },
                 ...(faqSectionVisible() ? [{ name: 'FAQ', href: '/#faq' }] : []),
                 ...(teamSectionVisible() ? [{ name: 'Team', href: '/#team' }] : []),

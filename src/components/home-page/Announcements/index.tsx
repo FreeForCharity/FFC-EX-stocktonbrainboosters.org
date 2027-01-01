@@ -11,11 +11,11 @@ const Announcements = () => {
   const facebookPageUrl = eventsFacebookPageUrl()
 
   return (
-    <section id="announcements" aria-labelledby="announcements-heading" className="py-[52px]">
+    <section id="announcements" aria-labelledby="announcements-heading" className="py-[32px]">
       <div className="mx-auto w-[90%] max-w-[1280px]">
         <h2
           id="announcements-heading"
-          className="mb-[40px] text-center text-[2.5rem] font-[400] leading-[100%] tracking-[0] lg:text-[3rem] faustina-font"
+          className="mb-[26px] text-center text-[2.5rem] font-[400] leading-[100%] tracking-[0] lg:text-[3rem] faustina-font"
         >
           Recent Facebook Posts
         </h2>
@@ -43,7 +43,7 @@ const Announcements = () => {
           </div>
         )}
       </div>
-      <div className="mx-auto mt-[80px] w-[95%] border border-primary"></div>
+      <div className="mx-auto mt-[54px] w-[95%] border border-primary"></div>
     </section>
   )
 }

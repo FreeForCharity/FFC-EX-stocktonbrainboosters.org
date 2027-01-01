@@ -34,6 +34,14 @@ describe('Footer component', () => {
     )
   })
 
+  it('orders Ways to Give, Announcements, and Volunteer in Quick Links', () => {
+    render(<Footer />)
+    const quickLinks = screen.getByRole('navigation', { name: 'Quick links' })
+    const names = Array.from(quickLinks.querySelectorAll('a')).map((link) => link.textContent)
+    expect(names.indexOf('Ways to Give')).toBeLessThan(names.indexOf('Announcements'))
+    expect(names.indexOf('Announcements')).toBeLessThan(names.indexOf('Volunteer'))
+  })
+
   it('should display Contact Us section with contact information', () => {
     render(<Footer />)
     expect(screen.getByText('Contact Us')).toBeInTheDocument()

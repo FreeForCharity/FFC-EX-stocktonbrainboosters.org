@@ -38,6 +38,14 @@ describe('Header component', () => {
     )
   })
 
+  it('orders Ways to Give, Announcements, and Volunteer', () => {
+    render(<Header />)
+    const primaryNav = screen.getByRole('navigation', { name: 'Primary navigation' })
+    const names = Array.from(primaryNav.querySelectorAll('a')).map((link) => link.textContent)
+    expect(names.indexOf('Ways to Give')).toBeLessThan(names.indexOf('Announcements'))
+    expect(names.indexOf('Announcements')).toBeLessThan(names.indexOf('Volunteer'))
+  })
+
   it('should have navigation links', () => {
     render(<Header />)
     // Check that navigation has at least some links

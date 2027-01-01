@@ -37,7 +37,6 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Ways to Give', path: '/#programs' },
   { label: 'Announcements', path: '/#announcements' },
   { label: 'Volunteer', path: '/#volunteer' },
-  { label: 'Donate', path: '/#donate' },
   { label: 'FAQ', path: '/#faq' },
   { label: 'Team', path: '/#team' },
 ]

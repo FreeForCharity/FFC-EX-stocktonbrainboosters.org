@@ -31,19 +31,19 @@ const index = () => {
   if (!teamSectionVisible()) return null
 
   return (
-    <div id="team" className="py-[50px]">
-      <h2 className="font-[400] text-[2.5rem] lg:text-[3rem]  tracking-[0] text-center mx-auto mb-[50px] faustina-font">
+    <div id="team" className="py-[32px]">
+      <h2 className="font-[400] text-[2.5rem] lg:text-[3rem]  tracking-[0] text-center mx-auto mb-[32px] faustina-font">
         {teamHeading(siteConfig.name)}
       </h2>
 
       {configuredTeam.length === 0 && (
         <PendingNote className="text-center text-[1.25rem] text-gray-700 lato-font" />
       )}
-      <div className="mx-auto w-[90%] py-[40px]">
+      <div className="mx-auto w-[90%] py-[26px]">
         {/* Flex-wrap rather than a grid so a partial last row (e.g. a 5th
             member) is centered instead of sitting alone at the left. Widths
             keep the 1 / 2 / 4-across layout of the earlier grid. */}
-        <div className="mx-auto mb-[50px] flex w-full max-w-[1100px] flex-wrap items-stretch justify-center gap-x-4 gap-y-10">
+        <div className="mx-auto mb-[32px] flex w-full max-w-[1100px] flex-wrap items-stretch justify-center gap-x-4 gap-y-10">
           {configuredTeam.map((member) => (
             <div
               key={member.name}
