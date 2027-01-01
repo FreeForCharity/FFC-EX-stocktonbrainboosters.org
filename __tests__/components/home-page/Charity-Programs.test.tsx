@@ -18,12 +18,12 @@ describe('Charity-Programs', () => {
     expect(container.querySelector('#programs ul')).toHaveClass('grid', 'md:grid-cols-3')
   })
 
-  it('renders Donate buttons above the cards on the left and below the third card on the right', () => {
+  it('renders a Donate button above the cards', () => {
     const { container } = render(<CharityPrograms />)
     const cards = container.querySelector('#programs ul')
     const donateButtons = screen.getAllByRole('link', { name: 'Donate' })
 
-    expect(donateButtons).toHaveLength(2)
+    expect(donateButtons).toHaveLength(1)
     donateButtons.forEach((button) => {
       expect(button).toHaveAttribute('href', siteConfig.donationUrl)
       expect(button).toHaveAttribute('target', '_blank')
@@ -32,7 +32,5 @@ describe('Charity-Programs', () => {
     })
 
     expect(cards?.previousElementSibling?.querySelector('a')).toBe(donateButtons[0])
-    expect(cards?.nextElementSibling?.querySelector('a')).toBe(donateButtons[1])
-    expect(cards?.nextElementSibling?.querySelector('div')).toHaveClass('md:col-start-3')
   })
 })

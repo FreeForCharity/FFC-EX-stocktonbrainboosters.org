@@ -41,7 +41,7 @@ const Home: React.FC = () => {
           </div>
         </div>
       </div>
-      <div className="w-[95%] mt-[50px] mx-auto border border-primary"></div>
+      <div className="w-[95%] mt-[32px] mx-auto border border-primary"></div>
     </div>
   )
 }

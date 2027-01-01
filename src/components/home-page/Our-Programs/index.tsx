@@ -9,14 +9,14 @@ const index = () => {
   if (!programsSectionVisible()) return null
 
   return (
-    <div id="programs" className="py-[52px]">
+    <div id="programs" className="py-[32px]">
       <div className="w-[90%] lg:px-[20px] mx-auto">
-        <h2 className="font-[400] text-[2.5rem] lg:text-[3rem]  tracking-[0] text-center mx-auto mb-[50px] faustina-font">
+        <h2 className="font-[400] text-[2.5rem] lg:text-[3rem]  tracking-[0] text-center mx-auto mb-[32px] faustina-font">
           Ways to Give
         </h2>
 
         <div className="lg:pl-[50px]">
-          <div className="mb-[40px]  flex items-center gap-[20px]">
+          <div className="mb-[26px]  flex items-center gap-[20px]">
             <div className="w-[100px] flex items-center justify-center p-2 h-[100px] bg-primary rounded-full">
               <div className="relative w-[56px] h-[56px]">
                 <Image
@@ -74,8 +74,8 @@ const index = () => {
           </OrangeFaqItem>
         </div>
 
-        <div className="mt-[60px]">
-          <div className="lg:pl-[50px] mb-[40px]  flex items-center gap-[20px]">
+        <div className="mt-[40px]">
+          <div className="lg:pl-[50px] mb-[26px]  flex items-center gap-[20px]">
             <div className="w-[100px] flex items-center justify-center p-2 h-[100px] bg-primary rounded-full">
               <div className="relative w-[56px] h-[56px]">
                 <Image
@@ -143,8 +143,8 @@ const index = () => {
           </OrangeFaqItem>
         </div>
 
-        <div className="mt-[60px]">
-          <div className="lg:pl-[50px] mb-[40px]  flex items-center gap-[20px]">
+        <div className="mt-[40px]">
+          <div className="lg:pl-[50px] mb-[26px]  flex items-center gap-[20px]">
             <div className="w-[100px] flex items-center justify-center p-2 h-[100px] bg-primary rounded-full">
               <div className="relative w-[56px] h-[56px]">
                 <Image
@@ -204,8 +204,8 @@ const index = () => {
           </OrangeFaqItem>
         </div>
 
-        <div className="lg:w-[90%] mx-auto text-center pb-[54px] pt-[20px]">
-          <h3 className="text-[2.25rem] font-[400] pt-[22px] pb-[30px] lato-font">
+        <div className="lg:w-[90%] mx-auto text-center pb-[36px] pt-[14px]">
+          <h3 className="text-[2.25rem] font-[400] pt-[14px] pb-[20px] lato-font">
             Ready to Get Started Now?
           </h3>
 

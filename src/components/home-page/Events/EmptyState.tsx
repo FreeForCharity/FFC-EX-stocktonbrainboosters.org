@@ -8,7 +8,7 @@ export default function EmptyState() {
   return (
     <div
       data-testid="events-empty-state"
-      className="mx-auto max-w-2xl rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center"
+      className="mx-auto max-w-2xl rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 px-6 py-8 text-center"
     >
       <h3 className="mb-3 text-2xl font-semibold text-gray-900 lato-font">
         No upcoming events right now

@@ -6,9 +6,9 @@ const index = () => {
   const href = volunteerHref()
   const hasLink = /^https:/i.test(href) || siteConfig.contactEmail.trim() !== ''
   return (
-    <div id="volunteer" className="bg-primary py-[40px]">
+    <div id="volunteer" className="bg-primary py-[26px]">
       <div className="w-[90%] mx-auto lg:px-[20px]">
-        <h2 className="mt-[2px] mb-[42px] pb-[10px] text-[1.875rem] md:text-[3rem] font-[400] leading-[2.875rem] text-center text-white faustina-font">
+        <h2 className="mt-[2px] mb-[28px] pb-[6px] text-[1.875rem] md:text-[3rem] font-[400] leading-[2.875rem] text-center text-white faustina-font">
           Volunteer with Us
         </h2>
         <p className="mb-[13px] w-[85%] mx-auto font-[500] text-[1.25rem] leading-[1.875rem] text-center text-white lato-font">

@@ -183,9 +183,9 @@ const TestimonialSlider: React.FC = () => {
   if (count === 0) return null
 
   return (
-    <section id="testimonials" className="py-16 pb-25 bg-[#FCFCFC]">
+    <section id="testimonials" className="py-10 pb-16 bg-[#FCFCFC]">
       <div className="container mx-auto px-4 max-w-[1150px] text-center">
-        <h2 className="font-bold text-[#E16820] text-[2.5rem] leading-[2.75rem] mb-7">
+        <h2 className="font-bold text-[#E16820] text-[2.5rem] leading-[2.75rem] mb-4">
           Testimonials
         </h2>
 
@@ -337,7 +337,7 @@ const TestimonialSlider: React.FC = () => {
           </div>
 
           {/* Dots */}
-          <div className="flex justify-center items-center mt-10 space-x-2">
+          <div className="flex justify-center items-center mt-6 space-x-2">
             {testimonials.map((_, i) => (
               <button
                 key={i}

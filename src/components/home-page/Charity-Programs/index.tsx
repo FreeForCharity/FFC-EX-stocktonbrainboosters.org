@@ -9,11 +9,11 @@ import { siteConfig } from '@/lib/site.config'
 const CharityPrograms = () => {
   if (!charityProgramsSectionVisible()) return null
   return (
-    <section id="programs" aria-labelledby="charity-programs-heading" className="py-[52px]">
+    <section id="programs" aria-labelledby="charity-programs-heading" className="py-[32px]">
       <div className="w-[90%] mx-auto max-w-[1280px]">
         <h2
           id="charity-programs-heading"
-          className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[100%] tracking-[0] text-center mb-[50px] faustina-font"
+          className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[100%] tracking-[0] text-center mb-[32px] faustina-font"
         >
           Ways to Give
         </h2>
@@ -40,20 +40,8 @@ const CharityPrograms = () => {
             </li>
           ))}
         </ul>
-        <div className="mt-8 grid md:grid-cols-3">
-          <div className="flex justify-end md:col-start-3">
-            <a
-              href={siteConfig.donationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit items-center justify-center rounded-[27px] bg-primary px-[32px] py-[18px] text-[1.25rem] font-[400] text-white lato-font"
-            >
-              Donate
-            </a>
-          </div>
-        </div>
       </div>
-      <div className="w-[95%] mt-[80px] mx-auto border border-[#D20B39]"></div>
+      <div className="w-[95%] mt-[54px] mx-auto border border-[#D20B39]"></div>
     </section>
   )
 }

@@ -50,13 +50,13 @@ const Events = () => {
   const facebookPageUrl = eventsFacebookPageUrl()
 
   return (
-    <section id="events" className="py-[52px]" aria-label="Upcoming Events">
+    <section id="events" className="py-[32px]" aria-label="Upcoming Events">
       <div className="w-[90%] mx-auto max-w-[1280px]">
         <h2 className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[100%] tracking-[0] text-center mx-auto mb-[20px] faustina-font">
           Upcoming Events
         </h2>
 
-        <p className="text-center mx-auto mb-[50px] max-w-3xl text-[1.125rem] lg:text-[1.25rem] font-[400] text-gray-700 lato-font">
+        <p className="text-center mx-auto mb-[32px] max-w-3xl text-[1.125rem] lg:text-[1.25rem] font-[400] text-gray-700 lato-font">
           Join us for upcoming volunteer opportunities, training sessions, and community events
           aggregated from our Google Calendar, Microsoft 365 calendar, and Facebook page.
         </p>
@@ -128,7 +128,7 @@ const Events = () => {
         </p>
       </div>
 
-      <div className="w-[95%] mt-[50px] mx-auto border border-primary"></div>
+      <div className="w-[95%] mt-[32px] mx-auto border border-primary"></div>
     </section>
   )
 }

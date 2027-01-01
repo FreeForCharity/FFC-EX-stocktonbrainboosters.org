@@ -2,7 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import { assetPath } from '@/lib/assetPath'
 import { cardDescription, isSupportingOrgSite, siteConfig } from '@/lib/site.config'
-import { anyProgramsSectionVisible } from '@/lib/section-visibility'
+import { announcementsSectionVisible, anyProgramsSectionVisible } from '@/lib/section-visibility'
 
 const CharityHeroBackground = () => {
   // The strapline is the supporting organization's own positioning; any other
@@ -41,7 +41,7 @@ const CharityHeroBackground = () => {
         </div>
       </div>
 
-      <div className="hero-container relative z-10 mx-auto w-[90%] max-w-[1280px] pb-10 pt-32 text-white sm:pt-30 lg:pt-40 lg:px-[20px]">
+      <div className="hero-container relative z-10 mx-auto w-[90%] max-w-[1280px] pb-8 pt-32 text-white sm:pt-32 lg:pt-40 lg:px-[20px]">
         <div className="w-full max-w-[760px]">
           <h1 className="text-[3.125rem] lg:text-[3.75rem] font-[500] text-[#FFFFFF] leading-[120%] mb-[20px] faustina-font">
             Welcome to <br /> {siteConfig.name}
@@ -49,27 +49,29 @@ const CharityHeroBackground = () => {
           <p className="text-[1.5rem] font-[400] leading-[120%] text-[#FFFFFF] mb-[20px] lato-font">
             {strapline}
           </p>
-          <a
-            href="#volunteer"
-            className="top-[378px] w-[300px] lg:w-[351px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-primary text-[1.25rem] font-[400] leading-[100%] mb-[10px] whitespace-nowrap lato-font"
-          >
-            Volunteer
-          </a>
-          <div className="flex gap-[5px]">
-            <a
-              href="#donate"
-              className="top-[442px] w-[130px] lg:w-[173px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-primary text-[1.25rem] font-[400] leading-[100%] whitespace-nowrap lato-font"
-            >
-              Donate
-            </a>
+          <div className="flex flex-wrap items-start gap-[10px]">
             {anyProgramsSectionVisible() && (
               <a
                 href="#programs"
-                className="top-[442px] w-[173px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-primary text-[1.25rem] font-[400] leading-[100%] whitespace-nowrap lato-font"
+                className="flex h-[54px] w-[220px] items-center justify-center gap-[10px] whitespace-nowrap rounded-[27px] bg-[#FFFFFF] px-[16px] py-[14px] text-[1.25rem] font-[400] leading-[100%] text-primary lato-font"
               >
                 Ways to Give
               </a>
             )}
+            {announcementsSectionVisible() && (
+              <a
+                href="#announcements"
+                className="flex h-[54px] w-[220px] items-center justify-center gap-[10px] whitespace-nowrap rounded-[27px] bg-[#FFFFFF] px-[16px] py-[14px] text-[1.25rem] font-[400] leading-[100%] text-primary lato-font"
+              >
+                Announcements
+              </a>
+            )}
+            <a
+              href="#volunteer"
+              className="flex h-[54px] w-[220px] items-center justify-center gap-[10px] whitespace-nowrap rounded-[27px] bg-[#FFFFFF] px-[16px] py-[14px] text-[1.25rem] font-[400] leading-[100%] text-primary lato-font"
+            >
+              Volunteer
+            </a>
           </div>
         </div>
       </div>
