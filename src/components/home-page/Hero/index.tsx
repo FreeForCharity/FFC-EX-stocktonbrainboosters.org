@@ -57,9 +57,7 @@ const CharityHeroBackground = () => {
           </a>
           <div className="flex gap-[5px]">
             <a
-              href={siteConfig.donationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#donate"
               className="top-[442px] w-[130px] lg:w-[173px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-primary text-[1.25rem] font-[400] leading-[100%] whitespace-nowrap lato-font"
             >
               Donate
