@@ -34,7 +34,7 @@ describe('Hero', () => {
     render(<Hero />)
     const donate = screen.getByRole('link', { name: 'Donate' })
 
-    expect(donate).toHaveAttribute('href', 'https://www.google.com')
+    expect(donate).toHaveAttribute('href', siteConfig.donationUrl)
     expect(donate).toHaveAttribute('target', '_blank')
     expect(donate).toHaveAttribute('rel', 'noopener noreferrer')
   })
