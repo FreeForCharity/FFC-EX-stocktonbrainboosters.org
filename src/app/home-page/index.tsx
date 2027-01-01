@@ -3,7 +3,6 @@ import Hero from '@/components/home-page/Hero'
 import Mission from '@/components/home-page/Mission'
 import CharityPrograms from '@/components/home-page/Charity-Programs'
 import Announcements from '@/components/home-page/Announcements'
-import SupportFreeForCharity from '@/components/home-page/SupportFreeForCharity'
 import EndowmentFeatures from '@/components/home-page/Endowment-Features'
 import OurPrograms from '@/components/home-page/Our-Programs'
 import VolunteerwithUs from '@/components/home-page/Volunteer-with-Us'
@@ -24,7 +23,6 @@ const index = () => {
       <Testimonials />
       <VolunteerwithUs />
       <Events />
-      <SupportFreeForCharity />
       <EndowmentFeatures />
       <OurPrograms />
       <FrequentlyAskedQuestions />

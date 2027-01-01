@@ -257,8 +257,7 @@ export const siteConfig: SiteConfig = {
     'Supporting opportunities for students to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
   mission:
     'Our mission is to support social enrichment programs at Stockton, Missouri schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
-  // Empty = a charity's Donate / Volunteer sections email contactEmail instead.
-  donationUrl: '',
+  donationUrl: 'https://www.zeffy.com/en-US/donation-form/fd612afb-2973-43d9-90c4-d9be3049fa8a',
   volunteerUrl: '',
   description:
     'Our mission is to support social enrichment programs at Stockton, Missouri schools, ensuring students have comprehensive opportunities to develop vital skills, stimulate intellectual growth, and achieve their full potential.',
@@ -330,7 +329,7 @@ export const siteConfig: SiteConfig = {
 
   // Footer-standard fields still awaiting the charity; each renders a visible
   // 'awaiting information' placeholder until it is filled in.
-  pending: ['donationUrl', 'volunteerUrl', 'guidestar'],
+  pending: ['volunteerUrl', 'guidestar'],
 }
 
 /**

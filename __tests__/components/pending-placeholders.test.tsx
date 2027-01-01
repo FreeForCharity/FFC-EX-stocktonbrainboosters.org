@@ -43,7 +43,7 @@ describe('pending footer fields', () => {
   it('renders one placeholder per pending footer field as shipped, and none when nothing is pending', () => {
     // As checked in: none on the template itself, one per pending footer field
     // on a charity site that has some ('team' renders in its own section).
-    const shipped = (siteConfig.pending ?? []).filter((f) => f !== 'team')
+    const shipped = (siteConfig.pending ?? []).filter((f) => f !== 'team' && f !== 'donationUrl')
     const asShipped = render(<Footer />)
     expect(placeholders(asShipped.container)).toHaveLength(shipped.length)
     asShipped.unmount()
@@ -57,8 +57,10 @@ describe('pending footer fields', () => {
     asCharitySite()
     withFooterFieldsPending()
     const { container } = render(<Footer />)
-    // email, phone, address, ein, guidestar, social, donationUrl, volunteerUrl
-    expect(placeholders(container)).toHaveLength(siteConfig.pending!.length)
+    // email, phone, address, ein, guidestar, social, volunteerUrl
+    expect(placeholders(container)).toHaveLength(
+      siteConfig.pending!.filter((field) => field !== 'donationUrl').length
+    )
   })
 
   it('keeps each placeholder in its own labelled slot', () => {
@@ -76,7 +78,7 @@ describe('pending footer fields', () => {
       expect(within(slot).getByText(PENDING_TEXT)).toBeInTheDocument()
     }
     expect(screen.getByText(`${CHARITY.name} EIN:`)).toBeInTheDocument()
-    for (const name of ['Donate', 'Volunteer']) {
+    for (const name of ['Volunteer']) {
       const item = screen.getByText(name).closest('li') as HTMLElement
       expect(within(item).getByText(PENDING_TEXT)).toBeInTheDocument()
     }

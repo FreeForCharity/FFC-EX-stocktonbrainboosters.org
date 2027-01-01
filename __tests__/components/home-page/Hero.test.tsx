@@ -30,6 +30,15 @@ describe('Hero', () => {
     expect(container.querySelector('#hero')).not.toBeNull()
   })
 
+  it('links the Donate button to the configured donation page', () => {
+    render(<Hero />)
+    const donate = screen.getByRole('link', { name: 'Donate' })
+
+    expect(donate).toHaveAttribute('href', 'https://www.google.com')
+    expect(donate).toHaveAttribute('target', '_blank')
+    expect(donate).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
   it('constrains the banner to the centered hero container width', () => {
     const { container } = render(<Hero />)
     const banner = container.querySelector('img[src*="StocktonBrainBoostersBanner.jpg"]')

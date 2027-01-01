@@ -85,6 +85,20 @@ test.describe('Header scroll behaviour', () => {
     )
   })
 
+  test('does not render Donate links in the header or footer', async ({ page }) => {
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Primary navigation' })
+        .getByRole('link', { name: 'Donate', exact: true })
+    ).toHaveCount(0)
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Quick links' })
+        .getByRole('link', { name: 'Donate', exact: true })
+    ).toHaveCount(0)
+    await expect(page.locator('#donate')).toHaveCount(0)
+  })
+
   test('scrolls to hash targets from the header and footer', async ({ page }) => {
     const targetTop = (id: string) =>
       page.evaluate((sectionId) => {
@@ -93,20 +107,20 @@ test.describe('Header scroll behaviour', () => {
         return target.getBoundingClientRect().top
       }, id)
 
-    const headerDonate = page
+    const headerMission = page
       .getByRole('navigation', { name: 'Primary navigation' })
-      .getByRole('link', { name: 'Donate', exact: true })
-    await headerDonate.click()
-    await expect(page).toHaveURL(/\/#donate$/)
-    await expect.poll(() => targetTop('donate')).toBeLessThan(150)
+      .getByRole('link', { name: 'Mission', exact: true })
+    await headerMission.click()
+    await expect(page).toHaveURL(/\/#mission$/)
+    await expect.poll(() => targetTop('mission')).toBeLessThan(150)
 
     await page.evaluate(() => window.scrollTo(0, 0))
-    const footerDonate = page
+    const footerMission = page
       .getByRole('navigation', { name: 'Quick links' })
-      .getByRole('link', { name: 'Donate', exact: true })
-    await footerDonate.click()
-    await expect(page).toHaveURL(/\/#donate$/)
-    await expect.poll(async () => Math.abs((await targetTop('donate')) - 100)).toBeLessThan(50)
+      .getByRole('link', { name: 'Mission', exact: true })
+    await footerMission.click()
+    await expect(page).toHaveURL(/\/#mission$/)
+    await expect.poll(async () => Math.abs((await targetTop('mission')) - 100)).toBeLessThan(50)
   })
 
   test('marks no menu link current on a policy page', async ({ page }) => {

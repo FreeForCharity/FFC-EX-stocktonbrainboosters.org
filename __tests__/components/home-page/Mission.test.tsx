@@ -36,6 +36,15 @@ describe("Mission (the supporting organization's own site)", () => {
     ).toBeInTheDocument()
   })
 
+  it('centers the mission statements', () => {
+    const { container } = render(<Mission />)
+    const paragraphs = container.querySelectorAll('#mission p')
+
+    paragraphs.forEach((paragraph) => {
+      expect(paragraph).toHaveClass('text-center')
+    })
+  })
+
   it('mounts under the #mission section landmark id', () => {
     const { container } = render(<Mission />)
     expect(container.querySelector('#mission')).not.toBeNull()
@@ -76,6 +85,7 @@ describe("Mission (a charity's own site)", () => {
     expect(container.querySelector('#mission')).not.toBeNull()
     expect(screen.getByRole('heading', { name: 'Our Mission' })).toBeInTheDocument()
     expect(screen.getByText(CHARITY.description as string)).toBeInTheDocument()
+    expect(screen.getByText(CHARITY.description as string)).toHaveClass('text-center')
     expect(container.textContent).not.toMatch(/simple mission with broad implications/)
     expect(container.textContent).not.toMatch(/charity for charities/)
   })
