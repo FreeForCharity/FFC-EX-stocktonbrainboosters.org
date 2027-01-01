@@ -8,7 +8,7 @@ test('Ways to Give renders Donate buttons above and below the cards', async ({ p
   await expect(donateButtons).toHaveCount(2)
 
   for (const donate of await donateButtons.all()) {
-    await expect(donate).toHaveAttribute('href', 'https://www.google.com')
+    await expect(donate).toHaveAttribute('href', 'https://www.zeffy.com/en-US/donation-form/fd612afb-2973-43d9-90c4-d9be3049fa8a')
   }
 
   const cards = section.locator('ul li')
